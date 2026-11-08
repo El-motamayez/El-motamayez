@@ -759,9 +759,17 @@
   position: relative;
   z-index: 1;
   display: grid;
+  /* One track pinned to the container: with `auto` the motto's unwrapped
+     length would size the column and push the band past a phone's edge. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: var(--sp-5);
   padding-block: var(--sp-5) clamp(var(--sp-8), 6vw, var(--sp-12));
+}
+
+.hero__band-inner > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Gold ribbons sweeping through the band's bottom corners. */
@@ -965,6 +973,10 @@ kbd {
 
 .hero__motto .diamond {
   font-size: 0.6em;
+}
+
+.hero__motto > span:not(.motto__line) {
+  min-width: 0;
 }
 
 .motto__line {

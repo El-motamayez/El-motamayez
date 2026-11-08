@@ -41,12 +41,14 @@ assets/
   js/store.js           device-local progress (localStorage, fully guarded)
   js/app.js             state -> URL -> render; card building; filters; sheet
   js/ui.js              theme toggle + mobile nav (shared by all pages)
-  fonts/                IBM Plex Sans Arabic, self-hosted and subset (tools/build-fonts.md)
+  fonts/                IBM Plex Sans Arabic (body) and Beiruti (display headings),
+                        self-hosted (tools/build-fonts.md)
   img/                  the brand emblem (mark-*.webp), the teacher's photos
                         (teacher-portrait-*, teacher-standing-*), favicons, OG cover
   data/exams.json       GENERATED — do not edit by hand (the 48 versions)
   data/tasis.json       GENERATED — نماذج التأسيس
   data/namazij.json     GENERATED — نماذج التجميعات الحديثة
+  data/aqsam.json       GENERATED — الأقسام الحديثة (118 sections, from the teacher's sheet)
 
 data/
   source/               the untouched export (the single source of truth).
@@ -58,6 +60,7 @@ data/
 tools/
   build-data.mjs        source export  ->  assets/data/exams.json
   build-photos.py       brand artwork + photo -> assets/img (run only when one changes)
+  import-sections.py    the sections spreadsheet (.xlsx) -> data/source/الأقسام الحديثة.json
   test-search.mjs       search + dataset tests (npm test)
   test-store.mjs        progress store tests (npm test)
   test-seo.mjs          structured data, FAQ parity, sitemap, robots, llms.txt (npm test)
@@ -125,35 +128,51 @@ Three things the build derives rather than trusts:
   carries a `"التاريخ"` / `generated` field. It changes when the data changes, and
   never on a rebuild that changed nothing.
 
-### The three collections
+### The four collections
 
-The home page switches between three sets of forms with the cards under the hero:
+The home page switches between four sets of forms with the plaques in the hero band:
 
 | Card | Source export (`data/source/`) | Published as | URL |
 | --- | --- | --- | --- |
 | تأسيس الكمي | `نماذج التأسيس.json` | `assets/data/tasis.json` | `?c=tasis` |
 | إصدارات الكمي | the largest other `.json` (the 1–48 export) | `assets/data/exams.json` | `./` (default) |
 | نماذج الكمي | `نماذج التجميعات الحديثة.json` | `assets/data/namazij.json` | `?c=namazij` |
+| الأقسام الحديثة | `الأقسام الحديثة.json` | `assets/data/aqsam.json` | `?c=aqsam` |
 
-The two newer exports use the same Arabic schema as the versions, numbered with
-`"النموذج"` instead of `"الإصدار"`. A row may carry only `"الرابط المختصر"` (a
+The other exports use the same Arabic schema as the versions, numbered with
+`"النموذج"` or `"القسم"` instead of `"الإصدار"`. A row may carry only `"الرابط المختصر"` (a
 forms.gle link). That is a usable address on its own, so the row is published.
-`npm run build:data` builds all three. The same validation applies to each, and each
+`npm run build:data` builds all four. The same validation applies to each, and each
 gets its own entry under `collections` in `data/build-report.json`. Deleting one of
-the two newer exports removes its dataset and its card. Nothing else needs changing.
+the extra exports removes its dataset and its card. Nothing else needs changing.
+
+The sections come from the teacher's spreadsheet rather than a JSON export. Convert it
+with the Python tool (it needs `openpyxl`), then rebuild:
+
+```bash
+python tools/import-sections.py "path/to/روابط فورمات الأقسام — المتميز في القدرات الكمي.xlsx"
+npm run verify
+```
+
+The sheet carries a «رابط التعديل» column; the converter drops it, because an edit link
+grants write access to the live form and `build-data.mjs` refuses to run if one gets
+through. Section titles are published without their number («الجالون», not
+«القسم ١١ — الجالون») since the number is already the card's badge.
 
 What switching does:
 
 - Each collection keeps **its own progress** in its own `localStorage` key. The 48
   versions keep the original key `mutamayyiz-kammi:v1`, so existing students lose
-  nothing. The others use `mutamayyiz-kammi:tasis:v1` and `mutamayyiz-kammi:namazij:v1`.
+  nothing. The others use `mutamayyiz-kammi:tasis:v1`, `mutamayyiz-kammi:namazij:v1`
+  and `mutamayyiz-kammi:aqsam:v1`.
 - Search, filters, range chips, the quick-access tiles, the progress bar and the
   card wording («الإصدار 5» / «النموذج 5») all follow the open collection. Static
   copy in `index.html` that names the collection carries a `data-ct` / `data-ca`
   template, which `app.js` fills.
 - Each card shows its own total and a gold track once the student has started it.
-- The hero figures, the shortlist, the structured data and the FAQ still describe the
-  48 versions. `llms.txt` lists the other two collections from their data.
+- The hero figures count the whole site (every collection's forms and questions);
+  the shortlist, the structured data and the FAQ still describe the 48 versions.
+  `llms.txt` lists the other collections from their data.
 - Only the versions' dataset is required. If one of the others fails to load, its card
   is hidden and the rest of the page keeps working.
 

@@ -63,3 +63,22 @@ npm start
 Open the site and confirm the Arabic text and the digits both render in Plex rather
 than a system fallback. `assets/css/base.css` declares the `unicode-range` for every
 face; if a face is renamed, update it there too.
+
+## Beiruti — the display face
+
+The banner headings (the hero title, section titles, card titles) use **Beiruti**
+(SIL OFL 1.1), a variable font at weights 500–900. Two files, fetched the same way and
+used as they come (no subsetting step):
+
+```bash
+curl -A "$UA" "https://fonts.googleapis.com/css2?family=Beiruti:wght@500..900&display=swap"
+```
+
+Take the `arabic` and `latin` blocks' `.woff2` URLs and save them as:
+
+```
+beiruti-ar.woff2    beiruti-lat.woff2
+```
+
+The `@font-face` rules live in `assets/css/base.css`; body text never uses Beiruti, so a
+missing file only costs the headings their letterforms (they fall back to Plex bold).
