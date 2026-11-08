@@ -22,6 +22,7 @@ const DATA_FILES = [
   ['exams.json', 'الإصدار'],
   ['tasis.json', 'التأسيس'],
   ['namazij.json', 'النماذج'],
+  ['aqsam.json', 'القسم'],
 ];
 const exams = DATA_FILES.flatMap(([file, label]) => {
   const full = path.join(ROOT, 'assets/data', file);

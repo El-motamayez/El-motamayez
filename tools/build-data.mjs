@@ -43,12 +43,34 @@ const EOL = '\n';
  * (assets/js/app.js) and the `data-stat="count-<id>"` marker in index.html.
  */
 const EXTRA_COLLECTIONS = [
-  { id: 'tasis', source: 'نماذج التأسيس.json', out: 'tasis.json', name: 'نماذج التأسيس' },
+  {
+    id: 'tasis',
+    source: 'نماذج التأسيس.json',
+    out: 'tasis.json',
+    name: 'نماذج التأسيس',
+    noun: 'النموذج',
+    unit: 'model',
+  },
   {
     id: 'namazij',
     source: 'نماذج التجميعات الحديثة.json',
     out: 'namazij.json',
     name: 'نماذج التجميعات الحديثة',
+    noun: 'النموذج',
+    unit: 'model',
+  },
+  {
+    // The recent sections: one short form per section of the real test,
+    // imported from the teacher's sheet by tools/import-sections.py.
+    id: 'aqsam',
+    source: 'الأقسام الحديثة.json',
+    out: 'aqsam.json',
+    name: 'الأقسام الحديثة',
+    noun: 'القسم',
+    unit: 'section',
+    // «القسم ١٢ — الجالون»: the number is already the card's badge, so the
+    // title keeps only the section's own name.
+    stripNumber: true,
   },
 ];
 const PRIMARY_ID = 'isdarat';
@@ -115,14 +137,18 @@ function pick(object, ...names) {
  * times inside the grid is noise: the trailing segment is dropped whenever it
  * is part of the project name, leaving «الإصدار الحادي عشر».
  */
-function cleanTitle(title, project) {
-  const parts = String(title).split(/\s+[—–-]\s+/);
+function cleanTitle(title, project, { stripNumber = false } = {}) {
+  const parts = String(title).split(/\s+[—–|-]\s+/);
   if (parts.length < 2 || !project) return String(title).trim();
   const projectKey = normalizeArabic(project);
   while (parts.length > 1) {
     const tail = normalizeArabic(parts[parts.length - 1]);
     if (!tail || !projectKey.includes(tail)) break;
     parts.pop();
+  }
+  // «القسم ١٢ — الجالون» -> «الجالون» (the number travels in its own field).
+  if (stripNumber && parts.length > 1 && /^(القسم|قسم)\s*[\d٠-٩]+$/.test(parts[0].trim())) {
+    parts.shift();
   }
   return parts.join(' — ').trim();
 }
@@ -160,6 +186,7 @@ const PLURAL = new Intl.PluralRules('ar');
 const UNIT_NOUNS = {
   exam: { zero: 'إصدارات', one: 'إصدار', two: 'إصداران', few: 'إصدارات', many: 'إصدارًا', other: 'إصدار' },
   model: { zero: 'نماذج', one: 'نموذج', two: 'نموذجان', few: 'نماذج', many: 'نموذجًا', other: 'نموذج' },
+  section: { zero: 'أقسام', one: 'قسم', two: 'قسمان', few: 'أقسام', many: 'قسمًا', other: 'قسم' },
   question: { zero: 'أسئلة', one: 'سؤال', two: 'سؤالان', few: 'أسئلة', many: 'سؤالًا', other: 'سؤال' },
 };
 
@@ -198,17 +225,22 @@ function stampHero(meta, collections = []) {
   let html = fs.readFileSync(file, 'utf8');
   const before = html;
 
-  html = fillMarker(html, 'data-stat="total"', arabicNumber(meta.total));
+  const forms = meta.siteForms ?? meta.total;
+  const questions = meta.siteQuestions ?? meta.totalQuestions;
+  html = fillMarker(html, 'data-stat="total"', arabicNumber(forms));
 
   // The figure on each collection card, for the same no-shift reason.
   for (const { id, total } of collections) {
     html = fillMarker(html, `data-stat="count-${id}"`, arabicNumber(total));
   }
-  html = fillMarker(html, 'data-unit="exam"', `${unitNoun(meta.total, 'exam')} إلكترونيًا`);
+  html = fillMarker(html, 'data-unit="exam"', `${unitNoun(forms, 'model')} إلكترونيًا`);
 
-  if (meta.totalQuestions) {
-    html = fillMarker(html, 'data-stat="questions"', arabicNumber(meta.totalQuestions));
-    html = fillMarker(html, 'data-unit="question"', unitNoun(meta.totalQuestions, 'question'));
+  if (questions) {
+    html = fillMarker(html, 'data-stat="questions"', arabicNumber(questions));
+    html = fillMarker(html, 'data-unit="question"', unitNoun(questions, 'question'));
+  }
+  if (meta.siteCollections) {
+    html = fillMarker(html, 'data-stat="collections"', arabicNumber(meta.siteCollections));
   }
 
   if (meta.priority) {
@@ -255,8 +287,11 @@ function writeLlmsTxt(meta, extras = []) {
 
 ${extras
   .map((c) => {
-    const topics = c.titles.some((t) => !t.startsWith('النموذج')) ? ` (${c.titles.join('، ')})` : '';
-    return `- ${c.name}: ${c.total} ${unitNoun(c.total, 'model')}${topics} — __SITE_URL__?c=${c.id}`;
+    const named = c.titles.some((t) => !t.startsWith('النموذج'));
+    // A handful of topics are worth listing; a hundred section names are not.
+    const topics = named && c.titles.length <= 24 ? ` (${c.titles.join('، ')})` : '';
+    const questions = c.questions ? `، ${c.questions} ${unitNoun(c.questions, 'question')}` : '';
+    return `- ${c.name}: ${c.total} ${unitNoun(c.total, c.unit ?? 'model')}${questions}${topics} — __SITE_URL__?c=${c.id}`;
   })
   .join('\n')}
 - تُختار من البطاقات أعلى القائمة، ولكل مجموعة بحثها وتصفيتها وتقدّمها المستقل.
@@ -524,7 +559,7 @@ const relative = (file) => path.relative(ROOT, file).replace(/\\/g, '/');
  * @param {{ priority?: ReturnType<typeof readPriority> | null, noun?: string }} [options]
  *   `noun` names a row in the report («الإصدار 5», «النموذج 5»).
  */
-function buildCollection(sourceFile, { priority = null, noun = 'الإصدار' } = {}) {
+function buildCollection(sourceFile, { priority = null, noun = 'الإصدار', stripNumber = false } = {}) {
   const sourceText = fs.readFileSync(sourceFile, 'utf8');
   assertNoEditLinks(sourceFile, sourceText);
   const raw = JSON.parse(sourceText);
@@ -548,7 +583,7 @@ function buildCollection(sourceFile, { priority = null, noun = 'الإصدار' 
   const seenNumber = new Map();
 
   for (const [index, row] of sourceForms.entries()) {
-    const rawNumber = pick(row, 'الإصدار', 'النموذج', 'section', 'number');
+    const rawNumber = pick(row, 'الإصدار', 'النموذج', 'القسم', 'section', 'number');
     const where = `#${index} (${noun} ${rawNumber ?? '?'})`;
 
     const number = Number(rawNumber);
@@ -558,7 +593,7 @@ function buildCollection(sourceFile, { priority = null, noun = 'الإصدار' 
     }
 
     const rawTitle = String(pick(row, 'الاسم', 'title') ?? '').replace(/\s+/g, ' ').trim();
-    const title = cleanTitle(rawTitle, project);
+    const title = cleanTitle(rawTitle, project, { stripNumber });
     if (!title) {
       issues.push({ where, reason: 'missing-title' });
       continue;
@@ -757,7 +792,10 @@ function main() {
       console.warn(`   ! ${collection.id}: no export at data/source/${collection.source} — not published`);
       continue;
     }
-    const built = buildCollection(sourceFile, { noun: 'النموذج' });
+    const built = buildCollection(sourceFile, {
+      noun: collection.noun,
+      stripNumber: Boolean(collection.stripNumber),
+    });
     if (built.exams.length === 0) {
       console.error(`FAILED: ${collection.id} produced no publishable forms.`);
       process.exit(1);
@@ -775,6 +813,13 @@ function main() {
     .sort()
     .pop();
   meta.siteUpdated = siteUpdated;
+  // The hero counts the whole site: every form in every collection, and every
+  // question the exports actually count (collections without counts add 0).
+  meta.siteForms = exams.length + extras.reduce((sum, c) => sum + c.built.exams.length, 0);
+  meta.siteQuestions =
+    (meta.totalQuestions ?? 0) +
+    extras.reduce((sum, c) => sum + (c.built.payload.meta.totalQuestions ?? 0), 0);
+  meta.siteCollections = 1 + extras.length;
   const outputBytes = writePayload(OUT_FILE, primary.payload);
 
   const siteMeta = { ...meta, generated: siteUpdated };
@@ -787,7 +832,9 @@ function main() {
     extras.map((c) => ({
       id: c.id,
       name: c.name,
+      unit: c.unit,
       total: c.built.exams.length,
+      questions: c.built.payload.meta.totalQuestions,
       titles: c.built.exams.map((e) => e.t),
     })),
   );

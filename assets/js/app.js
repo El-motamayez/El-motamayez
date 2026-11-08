@@ -11,8 +11,9 @@
  * and the quick-access tiles, so a student deep in the grid never loses their
  * place.
  *
- * The page carries three collections — the foundation forms, the 48 versions
- * and the recent-compilation forms — switched from the cards above the list.
+ * The page carries four collections — the foundation forms, the 48 versions,
+ * the recent-compilation forms and the recent sections — switched from the
+ * cards in the hero band.
  * Each has its own dataset and its own progress store, and everything below
  * works on whichever one is active: `state.ordered`, `state.byNumber` and
  * `store` are swapped as a set by useCollection().
@@ -30,6 +31,7 @@ const PAGE_SIZE = 48;
  * The ids match tools/build-data.mjs and the `?c=` value in the URL.
  */
 const MODEL_NOUN = { sg: 'نموذج', def: 'النموذج', acc: 'نموذجًا', pl: 'نماذج', plDef: 'النماذج' };
+const SECTION_NOUN = { sg: 'قسم', def: 'القسم', acc: 'قسمًا', pl: 'أقسام', plDef: 'الأقسام' };
 
 const COLLECTIONS = [
   {
@@ -65,6 +67,17 @@ const COLLECTIONS = [
     heading: 'نماذج التجميعات الحديثة',
     example: 'الخامس',
     exampleN: 5,
+  },
+  {
+    id: 'aqsam',
+    url: new URL('../data/aqsam.json', import.meta.url),
+    storeKey: 'mutamayyiz-kammi:aqsam:v1',
+    unit: 'section',
+    noun: SECTION_NOUN,
+    name: 'الأقسام الحديثة',
+    heading: 'الأقسام الحديثة',
+    example: 'الجالون',
+    exampleN: 11,
   },
 ];
 
@@ -289,6 +302,14 @@ const UNITS = {
     few: (n) => `${arabicNumber(n)} نماذج`,
     many: (n) => `${arabicNumber(n)} نموذجًا`,
     other: (n) => `${arabicNumber(n)} نموذج`,
+  },
+  section: {
+    zero: () => 'لا أقسام',
+    one: () => 'قسم واحد',
+    two: () => 'قسمان',
+    few: (n) => `${arabicNumber(n)} أقسام`,
+    many: (n) => `${arabicNumber(n)} قسمًا`,
+    other: (n) => `${arabicNumber(n)} قسم`,
   },
   question: {
     zero: () => 'لا أسئلة',
@@ -1699,18 +1720,29 @@ function renderPriorityMeta(priority) {
   el.sortKeyOption.textContent = `${label} أولًا`;
 }
 
-/** The hero's figures are the 48 versions', whichever collection is open. */
+/**
+ * The hero's figures count the whole site — every form in every collection
+ * that loaded, and every question the datasets count — whichever collection
+ * is open. The date is the latest any collection changed.
+ */
 function renderHeroStats(meta) {
   const fmt = (n) => (typeof n === 'number' ? arabicNumber(n) : '—');
-  el.statTotal.forEach((n) => (n.textContent = fmt(meta.total)));
-  el.statQuestions.forEach((n) => (n.textContent = fmt(meta.totalQuestions)));
+  let forms = 0;
+  let questions = 0;
+  for (const entry of state.loaded.values()) {
+    forms += entry.ordered.length;
+    questions += entry.data.meta.totalQuestions ?? 0;
+  }
+  el.statTotal.forEach((n) => (n.textContent = fmt(forms)));
+  el.statQuestions.forEach((n) => (n.textContent = fmt(questions || meta.totalQuestions)));
+  $$('[data-stat="collections"]').forEach((n) => (n.textContent = fmt(state.loaded.size)));
 
   // Unit labels must agree with the number they sit beside.
   document.querySelectorAll('[data-unit="exam"]').forEach((n) => {
-    n.textContent = `${unitNoun(meta.total, 'exam')} إلكترونيًا`;
+    n.textContent = `${unitNoun(forms, 'model')} إلكترونيًا`;
   });
   document.querySelectorAll('[data-unit="question"]').forEach((n) => {
-    n.textContent = unitNoun(meta.totalQuestions ?? 0, 'question');
+    n.textContent = unitNoun(questions || meta.totalQuestions || 0, 'question');
   });
 
   // The page changed when any collection did; the build records the latest.
@@ -1838,7 +1870,7 @@ async function boot() {
   document.documentElement.classList.add('has-js');
   paintRequestedCollection();
 
-  // All three at once. Only the versions are required: a collection that
+  // All of them at once. Only the versions are required: a collection that
   // fails to load just loses its card, and the page carries on without it.
   const settled = await Promise.allSettled(COLLECTIONS.map(loadCollection));
   settled.forEach((result, index) => {

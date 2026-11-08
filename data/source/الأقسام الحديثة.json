@@ -1,0 +1,834 @@
+{
+ "المشروع": "المتميز في القدرات الكمي — الأقسام الحديثة",
+ "المعلّم": "الأستاذ / محمد أسامه — مدرب القدرات الكمي",
+ "عدد الفورمات": 118,
+ "إجمالي الأسئلة": 1275,
+ "الفورمات": [
+  {
+   "القسم": 1,
+   "الاسم": "القسم ١ — حرف W | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/YmfiV295Sv9dVM7G9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScIhGJriGM6AjsXFy3FZosfpSYU7pVrULtZIYKDAH_D4G8z_Q/viewform"
+  },
+  {
+   "القسم": 2,
+   "الاسم": "القسم ٢ — الخريجين | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/orMToAUZPh4Nkkhi8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdwx_XqamZwX-lC46trvETDMEJiJp4kSnmXNW76exyB3tbbkA/viewform"
+  },
+  {
+   "القسم": 3,
+   "الاسم": "القسم ٣ — المجالات | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/kw7hTp9dm8NQTv6z6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScKl7nhBZ4wf320O1V6YFXl_ZcSbJhteDUhMj65EtlJpfjp-A/viewform"
+  },
+  {
+   "القسم": 4,
+   "الاسم": "القسم ٤ — القوارير | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/JRtSxQTGMmTH2cMS6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSexrasp_8pr7EUl1pCVZzBHkf5Ld5yqIFzSHA9dG45rm_VTqg/viewform"
+  },
+  {
+   "القسم": 5,
+   "الاسم": "القسم ٥ — الثلاجة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/sFci4LHKqqJFFm9LA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSegwL9mS4Xo5LgarM9ZHyryorHjnL7aPNlHT-KVw1kkrw5CUQ/viewform"
+  },
+  {
+   "القسم": 6,
+   "الاسم": "القسم ٦ — الساق والورقة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/7tXkiwDEYT12h1pX6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSe8wTsKo3mzo7QYC6OnRt1wkKwElEqlRZNc6z_ciCizRpRjNw/viewform"
+  },
+  {
+   "القسم": 7,
+   "الاسم": "القسم ٧ — استهلاك البنزين | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/Ugoj32yjhjgBaKCv8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfnI4JXnBzUCIVQIQW5n8VcvXkoHkFx4LC8vEKEV03NmlmVeQ/viewform"
+  },
+  {
+   "القسم": 8,
+   "الاسم": "القسم ٨ — الفئات العمرية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/KoBdsHur226mvJrv9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfgKWke2Qu0Xd1pNawIl-_pIIAZf4jXUh0vkrD_DxIk0WtCXg/viewform"
+  },
+  {
+   "القسم": 9,
+   "الاسم": "القسم ٩ — المدخنين | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/RrbXWgFVQmyHF5HfA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeusKDVlFlOSQWQzDzv1e5rMx8ijCrPdBPk6C_USnS7rTO5hg/viewform"
+  },
+  {
+   "القسم": 10,
+   "الاسم": "القسم ١٠ — عسير | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/Z7MvZ6E32oUixA4CA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfulJtg2cmGcu7g68cS6sd8FZpymFo7WIsLFP2bEythdZ4UJQ/viewform"
+  },
+  {
+   "القسم": 11,
+   "الاسم": "القسم ١١ — الجالون | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/zGbu3jsdLyudW38w6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfFyLeRXcSlC9Is1ZXzghdaqRiwtfeZxEnBJf6D90gGc1ImHQ/viewform"
+  },
+  {
+   "القسم": 12,
+   "الاسم": "القسم ١٢ — السجادة الدائرية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/Fv6mKADR188WJpzU7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScAu_NrVl6N7K2pO81y2GVwSJnkqZK2w6PkXtMt1Dg9HgAAPg/viewform"
+  },
+  {
+   "القسم": 13,
+   "الاسم": "القسم ١٣ — سلمى | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/zDQaGNnRW1DzN7Zj7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSc4lH8AU6h3ezt7KekYrHjr3jrUVPBsJtR3v-KI2ggyOYm2_A/viewform"
+  },
+  {
+   "القسم": 14,
+   "الاسم": "القسم ١٤ — الانسياب | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/1wemBzZVbhr2XuY38",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfTdqw1ipWlRJ-Nxl93DAF6KxOJrCRIZ_Jqf73ltLaKC-FVrw/viewform"
+  },
+  {
+   "القسم": 15,
+   "الاسم": "القسم ١٥ — الحوادث | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/wdjDPK88zzSnwViX6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfacVnyqXHJYhEKTas3VFA1Kf_RIL6yGHgAzE6XKqzz9VIFrQ/viewform"
+  },
+  {
+   "القسم": 16,
+   "الاسم": "القسم ١٦ — اليمن | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/xDpvyrzNucaFKX6Y7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfBe57L6DqopcIzdIV9X76ZI3Z-whbu3ELp5Tjzhtcl33HO7g/viewform"
+  },
+  {
+   "القسم": 17,
+   "الاسم": "القسم ١٧ — مصروفات سلطان | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/8fui1ytSAgutYBmL6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScsMA01eT9y9KXxhNb1i0Uc5_29GZx2O_q_4jSWLlqDIiYYVQ/viewform"
+  },
+  {
+   "القسم": 18,
+   "الاسم": "القسم ١٨ — الطابعة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/1FvHMc4nU9pDvqPz9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeaifgeG92vypB_RqGLgwuXRB1riFgSjgS4XN4mlLLkJSz6CA/viewform"
+  },
+  {
+   "القسم": 19,
+   "الاسم": "القسم ١٩ — المسجد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/qZY7U7nB4yWrdv639",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScRKeYtGHrsHmtP3epDSd_NBHYhuC8mGzwTIY0BPZL8RsTNlA/viewform"
+  },
+  {
+   "القسم": 20,
+   "الاسم": "القسم ٢٠ — وزن البصل | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/6jNUkuQydMeUFtiHA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSf24angI0vLgQHJtdjFLJX_AQTV-OC_gpHB9Bu-GyPzmZwyZA/viewform"
+  },
+  {
+   "القسم": 21,
+   "الاسم": "القسم ٢١ — رحلة المعلمين | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/6xL58FoAwT83TodB6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSduJmHhXxoZbaeN_aHjs4xhTD3mfNXuXggY3Ty_ySW4hmwXqA/viewform"
+  },
+  {
+   "القسم": 22,
+   "الاسم": "القسم ٢٢ — البوصة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/7to3qqH7gPF2seSu6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScipMsfvr7SIBeNHu4Q-254f2ebrm6GWZaI80VH_hz4EWw6Cw/viewform"
+  },
+  {
+   "القسم": 23,
+   "الاسم": "القسم ٢٣ — الاستثمار | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/nacqHbQaExT3698AA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeU4FhxPGuqBxyL2j7TPXiw0-Qj5vHWasr_Ks3visRgulVwTA/viewform"
+  },
+  {
+   "القسم": 24,
+   "الاسم": "القسم ٢٤ — سرعة الرياح | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/wFzgxQZeFtX4ivfB8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScO7XevPwdgOMBPJ5aatEjndcylZrpxWCLdLYRODWJyBSg_ow/viewform"
+  },
+  {
+   "القسم": 25,
+   "الاسم": "القسم ٢٥ — سعاد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/g1ZDjfCjdMQL5PkJ9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSc4WjAV0zMmqMFyrPJWlNRgWB4kErXD40-LL4HO0fZIjW2n1A/viewform"
+  },
+  {
+   "القسم": 26,
+   "الاسم": "القسم ٢٦ — أ + ب بدلالة ص | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/aHYxZP7tMmzzS4GD6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSd7x_KgRk9ArSHfdngUMGZWHdq0-OJx-uGFQ9UtCdZyIlVRMg/viewform"
+  },
+  {
+   "القسم": 27,
+   "الاسم": "القسم ٢٧ — التلفاز | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/fZSCT3R4RWUMvSC96",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSekvPaAevtHKOXrxyCxKMywD1d4FDsjZLd4DVNh3WQ8R8Uqxw/viewform"
+  },
+  {
+   "القسم": 28,
+   "الاسم": "القسم ٢٨ — ترتيب دول المغرب العربي | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/i1dXQmhCnRy7aSyY7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeXtJRUSSeAIDz0HlXrPYZ3vmum0jQlDJF-YCR2S9NssL9sxQ/viewform"
+  },
+  {
+   "القسم": 29,
+   "الاسم": "القسم ٢٩ — الصناديق | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/294GEG1gjdoEBcS4A",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSex9JdNbgY5BTR47_ld_s1kJ6dqgUru-Cq3lMTZDdeJjI2G-g/viewform"
+  },
+  {
+   "القسم": 30,
+   "الاسم": "القسم ٣٠ — مقياس الرسم وهند | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/UFPy6Y5mgKXPcqYF7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfxcMRiuXnYict_NElDMwRsrVSuPWrvmvUYmsMIERjlWFVNrg/viewform"
+  },
+  {
+   "القسم": 31,
+   "الاسم": "القسم ٣١ — المدرب | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/BswFotcAVaSNx61h6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfYrHKezwPgweol8IOMtWPETD7rKQvzGGQZbPClQ36rBXk4WA/viewform"
+  },
+  {
+   "القسم": 32,
+   "الاسم": "القسم ٣٢ — الإبل | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/Rq6xS2XkJSwyPeRj6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdMKqSz2R8a1EulA6nYlmgzpxu4_qVT7OIbi3ZNZQ01DPe2lg/viewform"
+  },
+  {
+   "القسم": 33,
+   "الاسم": "القسم ٣٣ — النجار | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/2hP9b9UF6jeYSR9z5",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfH3xijsuT8tn7TlG0Db0LY0A_ap_SPb3eRoYkS36RIaFgY-Q/viewform"
+  },
+  {
+   "القسم": 34,
+   "الاسم": "القسم ٣٤ — طلاب التقنية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/KJ1Tt9VBrDyTpm2L7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdLr8Ze8Xu-RKN4QeIRToOqFcZuESPuwjrewkr63IMK3kHT5Q/viewform"
+  },
+  {
+   "القسم": 35,
+   "الاسم": "القسم ٣٥ — القوارب | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/AT6wTS13YHJgi5727",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScPKmoImtaPg5DqQ0DGwCNtyhIeKHCVJ6PoUl-fexKledPU6Q/viewform"
+  },
+  {
+   "القسم": 36,
+   "الاسم": "القسم ٣٦ — القروض الاستهلاكية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/xczVu7VtwbRLfxDY7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSceLZgcDqBZE2Fc2m30IeQlu0puUbFkcQH3BQ35wa1J4VJE3w/viewform"
+  },
+  {
+   "القسم": 37,
+   "الاسم": "القسم ٣٧ — الحاصلين على جيد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/x23ezA5rt25UyrdQ7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfXG3f02ENvA9vwsqkz1vMzseaqUH9heUxamo_gFq0LUvZx_Q/viewform"
+  },
+  {
+   "القسم": 38,
+   "الاسم": "القسم ٣٨ — الأسلحة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/cnoSskw1nuhgRA8A6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeoB4vKvKihaLalGRyTH9tvm2m4Ye3E2Xvx-7ysQYsfbnK1vA/viewform"
+  },
+  {
+   "القسم": 39,
+   "الاسم": "القسم ٣٩ — الأسد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/f11yvy3tzKSHmAKW9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdSHPpAJOjBks1wxnM3djlHxjZ7LyPZNJhdnef_WUcyULfOCA/viewform"
+  },
+  {
+   "القسم": 40,
+   "الاسم": "القسم ٤٠ — مصانع الإمارات | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/BAriyZzRJNDJgqEdA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSesMUdkuPqeXhBtZ-XzikJ27vZD6TsYNpijt4odNC_l5co2CQ/viewform"
+  },
+  {
+   "القسم": 41,
+   "الاسم": "القسم ٤١ — الزيتون | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/Fvke5aAXmATpLWyL7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfyYr4z1McUDRNwbByqeUyniHkLCOVSLlNneS5I0ROqekh0xg/viewform"
+  },
+  {
+   "القسم": 42,
+   "الاسم": "القسم ٤٢ — العباية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/uCVSYmTu9saP8Jiv6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScW9fgCHuK3cuXp4aASn4IqgtruypXfnkzQdX3mkZzxTBnG-A/viewform"
+  },
+  {
+   "القسم": 43,
+   "الاسم": "القسم ٤٣ — المنزل إلى المصنع | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/5it8vxB3UNtrXKr18",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfOqXxZbzYAtT_D5HdN_0k84Xzwu7kLrt8-wcHUGbkU4KwPRg/viewform"
+  },
+  {
+   "القسم": 44,
+   "الاسم": "القسم ٤٤ — الدينار | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/JzL7NRrnfz74LAfG9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfjDOHRV0yhmLF22u3Q1fGFavmyHRZLJsnapv8urzqND1AY3w/viewform"
+  },
+  {
+   "القسم": 45,
+   "الاسم": "القسم ٤٥ — كتاب الرياضيات | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/m1uu1CtAhZfx1Qsz6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScWUvLLx5NXg9eijERr3oXyCviPqEkTkJGqZiTxdChtaonPrw/viewform"
+  },
+  {
+   "القسم": 46,
+   "الاسم": "القسم ٤٦ — معلم الرياضيات الظالم | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/FNpPowu2pH9WovSz6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSevq2cgnZQ0PjceTs5x8wn8XS4iZKPvxsGgUkuYaDcmUF3-gA/viewform"
+  },
+  {
+   "القسم": 47,
+   "الاسم": "القسم ٤٧ — الوقود | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/2v2uSw7FTFr9BRkk9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScYqC-kS2GgyIpwX5jY9OJONoV0GG6Wo1uyOcAdaRJppQi56A/viewform"
+  },
+  {
+   "القسم": 48,
+   "الاسم": "القسم ٤٨ — إدارة الأعمال | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/pSYSTz7wEdpQGH926",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSe8tIkzhL5_ycw8hP5rF-Si8lHu3g_B7czqyhMxVdhuQ6EYqQ/viewform"
+  },
+  {
+   "القسم": 49,
+   "الاسم": "القسم ٤٩ — المحاصيل | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/nAvbAx3raGDESpJZ7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScWcb6dztn5U--8CV-yWvcvSUOELpPoE0IJVOTHGUpKXfDLLg/viewform"
+  },
+  {
+   "القسم": 50,
+   "الاسم": "القسم ٥٠ — السمك | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/yF9MhQir3iNQovcRA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSep1zIp3FyTDJQfmNAPD90IurITu5v2A0fe6RqAr1xr6y_2qw/viewform"
+  },
+  {
+   "القسم": 51,
+   "الاسم": "القسم ٥١ — أقسام الاختبار | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/8J8PybQmsq2jYyNN9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdy6Nyz7U8oBNzyEwmjHZSyOL0lOmhTKw38f2WWyF0ga06pNA/viewform"
+  },
+  {
+   "القسم": 52,
+   "الاسم": "القسم ٥٢ — الشرقية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/zTsFPvjdPv7Y2YCZ7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeNnqGx8Z2JL6a4Elgmm7-ISc0h-dwfrX8STjsGxJmU3sesIQ/viewform"
+  },
+  {
+   "القسم": 53,
+   "الاسم": "القسم ٥٣ — كورونا | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/7SwfZK42P8buBUw6A",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSd26bHa2cu7jyNHCalkutzvr9HASlxib_-5EbH89wWWxmwP3Q/viewform"
+  },
+  {
+   "القسم": 54,
+   "الاسم": "القسم ٥٤ — المقالة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/VYStVvPSYARt43yh8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdyRkFhohswpPLppimUN5yIq0S2PNdZI3Y7R1-yxtVkTmKSow/viewform"
+  },
+  {
+   "القسم": 55,
+   "الاسم": "القسم ٥٥ — التمر | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/DAG1NMTXvWGCqLTG6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeewvVm6nTZFFKwQwp1W53ytOkMhhHPcRUAG1hYXMciLYpBpA/viewform"
+  },
+  {
+   "القسم": 56,
+   "الاسم": "القسم ٥٦ — المصروفات والرواتب | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/nVPCF6mSpqsRi3TM6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdVK1Ykq6ox2nKIpxyOIQhtyJD5Upat9qyVHwf24ubpiHSSEw/viewform"
+  },
+  {
+   "القسم": 57,
+   "الاسم": "القسم ٥٧ — الدانتيل | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/nnuVg5ixVBLBrSsh6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfFCPjTtaMztjM5BFobrI1CZsU8TKtVlahbw1q967OX_7TvzQ/viewform"
+  },
+  {
+   "القسم": 58,
+   "الاسم": "القسم ٥٨ — الأطفال الذكور | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/6ZFjpLecUAJZgTM79",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfh3rZP-hXjvgJmtgWItqoIlADBXehIgwWhgenafoXIgf-ixw/viewform"
+  },
+  {
+   "القسم": 59,
+   "الاسم": "القسم ٥٩ — المستشفيات | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/f2DFqZ56sypaHFt18",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdfTZtJ5qA0VS9_pE8VwwlYbeQRaM7_3FvVVX1acW8pUVEWdA/viewform"
+  },
+  {
+   "القسم": 60,
+   "الاسم": "القسم ٦٠ — زوار الحديقة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/EZkoM26U21iQpzrg7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfb_xVjue1KEK5SyCiLTxgHk7bQ9Zj3gLNQrIudJw2_8bHWHQ/viewform"
+  },
+  {
+   "القسم": 61,
+   "الاسم": "القسم ٦١ — البطارية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/faYEB4RQTacBZKHt6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdgfv7Gj1P8DuicbZIpHchVCbfxXIC9ZN26EsfYu5OClqi5Zg/viewform"
+  },
+  {
+   "القسم": 62,
+   "الاسم": "القسم ٦٢ — حروف خالد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/FFMpNXHnHQ15tN6A7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfd1dZOJfePBGgOKXRtbo5l05FVFffl5AZhRIk1YPnrNHv8_w/viewform"
+  },
+  {
+   "القسم": 63,
+   "الاسم": "القسم ٦٣ — التخصصات | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/X5DqPzbybYeo2maG7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSelpbF-Xfk004XRQxC-3pb0amzvVaAggMbT2Bt2JvZT80AL4g/viewform"
+  },
+  {
+   "القسم": 64,
+   "الاسم": "القسم ٦٤ — الأهداف المحرزة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/QtYyBcK8fHePzgKb6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSd67BIyz5IIcPSAlDdQcq2w0qDyTCZZYC835qkoCuiISo4mDg/viewform"
+  },
+  {
+   "القسم": 65,
+   "الاسم": "القسم ٦٥ — خط الرقعة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/pFsXA8p6VxR2HfmC9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSda-zaUp6efDmGM77jKSXjMIQKvie7oaqWITMxjYpU57bp5Jw/viewform"
+  },
+  {
+   "القسم": 66,
+   "الاسم": "القسم ٦٦ — الخبز | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/R4yTgYRzXTEkdcD69",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfKB06OaZBGmB_bWmLc2RKeqgH8jyZkc3JC9d11JU_2vNZ3ig/viewform"
+  },
+  {
+   "القسم": 67,
+   "الاسم": "القسم ٦٧ — مدارس التحفيظ | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/aGnabmh7Pn294WBo9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSda4RHMQ5prasBmrRuuiOIYSnPUDw5sEKMfbL63SHdIgQORmg/viewform"
+  },
+  {
+   "القسم": 68,
+   "الاسم": "القسم ٦٨ — الصادرات والواردات | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/sHu3ETsUwjHyVyH69",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeF7hev32paF49KcZTAWWA990LL1I1a0_884B6QfUR51cx4Ig/viewform"
+  },
+  {
+   "القسم": 69,
+   "الاسم": "القسم ٦٩ — مدة سعد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/BLmzyNqKSnPLLk4Z7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScggTmhSpZ347adObBZnQe7P0754AgS0oDFedXTpAL8RqCLBw/viewform"
+  },
+  {
+   "القسم": 70,
+   "الاسم": "القسم ٧٠ — سرعة السيارة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/LEVdqMRnuAxCZiiQ9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdICzfQ6XQBv3zT9G4KHQy-N8qEDwoM1xl-lxMivky7fAS7Jg/viewform"
+  },
+  {
+   "القسم": 71,
+   "الاسم": "القسم ٧١ — القمح | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/tDrg7deAgoZ47jSYA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSc9nb-udo0UIuV9J8z4TwFBM-3pCNcI3ZRNoTjbeP7-GIYQMw/viewform"
+  },
+  {
+   "القسم": 72,
+   "الاسم": "القسم ٧٢ — رسائل مروان | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/jkfKu1PJqipUvbAS7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSckYPlbs9cYegleX9mNPAA1rFE-4MDbmJRRAyKWiuRqnN_j9A/viewform"
+  },
+  {
+   "القسم": 73,
+   "الاسم": "القسم ٧٣ — القطاعات | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/KrL9MKQAb4VNDrTU7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSei7u1lV1F1P_keSWf2fD9lyw-byxb6GHDHU9PPxXgVnz0q3w/viewform"
+  },
+  {
+   "القسم": 74,
+   "الاسم": "القسم ٧٤ — تطعيمات كورونا | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/vUC8dVXW7PNZG4fLA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSclh2rZmc5SR2K1dsNQ2M3dm6P-FO_yO8ez-9XFbpr2bSuMmQ/viewform"
+  },
+  {
+   "القسم": 75,
+   "الاسم": "القسم ٧٥ — فصائل الدم | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/vfnNjjjetgfoKfw17",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdY3d6ZOyyk4s44J6L2PGf1wABxxuNaw_eLz3ksLGFZCPix5w/viewform"
+  },
+  {
+   "القسم": 76,
+   "الاسم": "القسم ٧٦ — مصاريف أحمد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/oQSFEdUzzMXWfjdz5",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdMYVcg0ZtpYw_JhlR-pxS6qyoxH1RUrku-MKQQMU7RSGdZ-Q/viewform"
+  },
+  {
+   "القسم": 77,
+   "الاسم": "القسم ٧٧ — درجات خالد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/Xc1pB4hxbgYrG7dX9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeiqlshNn82n9jSS8GDZt1gyR4MKGXQSBqkuIQphf9Hw1Wr7Q/viewform"
+  },
+  {
+   "القسم": 78,
+   "الاسم": "القسم ٧٨ — المزارع | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/W65rV2HF2Bz4PwLL7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSevykjBQR2cQWqJmu1XXD6wS6IoI6L2zlK7o3yROGdvfqfaKg/viewform"
+  },
+  {
+   "القسم": 79,
+   "الاسم": "القسم ٧٩ — ركض الثلاثاء | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/Vk74Byr3SdW1GiQn7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSctzoFMTL0-2UKUzwSu4VIT0l0jCMzUs6WRmQPwh50o-TFaFg/viewform"
+  },
+  {
+   "القسم": 80,
+   "الاسم": "القسم ٨٠ — الهللة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/A5FyCbhojMdYYqyu5",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfKipRqBTdMMTSydY-ghm_EGe7sMfbeBvyRAcHQoe-8HpL36g/viewform"
+  },
+  {
+   "القسم": 81,
+   "الاسم": "القسم ٨١ — التمارين | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/XGRFFK5dJVg4Ehg47",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSd5A2jjCcvkLptyygoj-tWytobtwhSJ5v34WJmVPK6u-d2xtg/viewform"
+  },
+  {
+   "القسم": 82,
+   "الاسم": "القسم ٨٢ — الكيمياء | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/5ruxW2NEr9Vm4Qfa6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfU4uB3ceE5nOzLRFg4QgkWkTHZ2-NfLg4zLlaZsK2BkFbjAg/viewform"
+  },
+  {
+   "القسم": 83,
+   "الاسم": "القسم ٨٣ — النبتة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/ToW6FZrk8BxSC5UY8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSddFT5SMwwqCPZ72x2WPvOdK_HDTqs7HesNddHQfGBJmIzfew/viewform"
+  },
+  {
+   "القسم": 84,
+   "الاسم": "القسم ٨٤ — الأغنام | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/Ey2oCtzh8VVAmYgt7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeRnUmvVoe6N3qRAtcl05Z0MDWYFnBnma8t3o6hl4r5bd5qqg/viewform"
+  },
+  {
+   "القسم": 85,
+   "الاسم": "القسم ٨٥ — المكالمات | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/GExLewbbb4AZBVVd8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSffO61y6FGc_n0rnkBos_JRfS1oZuXC83MROvcfeHZoSg5REA/viewform"
+  },
+  {
+   "القسم": 86,
+   "الاسم": "القسم ٨٦ — الدجاج | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/JGPGdoDmeEBTzUmFA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeFas-Zy2XBQaTuoPMOpcEP6J2FIHK4ZrKPzE3mXly-Uh41zA/viewform"
+  },
+  {
+   "القسم": 87,
+   "الاسم": "القسم ٨٧ — المكيف | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/uNG5L8TZ7FfWz1EPA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeGdkhnCQ_FPi8OUhj6TUv8_xcF8m9wbrh6X0aT7ESD3VtG5w/viewform"
+  },
+  {
+   "القسم": 88,
+   "الاسم": "القسم ٨٨ — قدرة التوصيل | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/esYY6zJPdWZPm93HA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScvU8Dxp824u2UzdC54MJrP3byencz9Noezs0DeFLsVKyT30A/viewform"
+  },
+  {
+   "القسم": 89,
+   "الاسم": "القسم ٨٩ — التين | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/tCeMAEKd6jj9vcZHA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfbJLvgeWnBpXtua-rBBHB7oY6pSjZUXC6EOy1KoXjh5o65kQ/viewform"
+  },
+  {
+   "القسم": 90,
+   "الاسم": "القسم ٩٠ — الكيوي | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/8WxTTgV76BDpzDHp7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeOJsInF7S_avTuELxUHCZM6IoLs9yN5xBvfN4I1XBXQLVXbQ/viewform"
+  },
+  {
+   "القسم": 91,
+   "الاسم": "القسم ٩١ — فلسطين | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/V3tkTpvAbaL3pRR39",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScIqYiFtKOPWK0UT_Qe8JGRt4ORt5I1pdn7fmKBDaNZQG524Q/viewform"
+  },
+  {
+   "القسم": 92,
+   "الاسم": "القسم ٩٢ — الأشجار | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 9,
+   "الرابط المختصر": "https://forms.gle/W4cZ5WEtEB7guYGp8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeuDL9mBn6Sz4OmDKmVpgkvaUi0Jp8o5-CpVPX-cpPNG0K33Q/viewform"
+  },
+  {
+   "القسم": 93,
+   "الاسم": "القسم ٩٣ — السياح | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/Q4vdAUax9cjyft8XA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSepBfaBNvPQ2-lFxTwsduLXUdPmRHLEbDjkf_dWJEd_AfOBbw/viewform"
+  },
+  {
+   "القسم": 94,
+   "الاسم": "القسم ٩٤ — التقديرات الدراسية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 9,
+   "الرابط المختصر": "https://forms.gle/eGmn4YSngbRVawMY8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScnXNPGm0r9SnkItY-AF8wLaE3quqY4QMteo6KalATyXhVwxw/viewform"
+  },
+  {
+   "القسم": 95,
+   "الاسم": "القسم ٩٥ — مستحضرات التجميل | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/6zaAhwfrVHf5ZM4A8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdMsKKEYHrUHE3e3A9yycUHRaVJDIYCiBUw4F0J-DeHymxpSQ/viewform"
+  },
+  {
+   "القسم": 96,
+   "الاسم": "القسم ٩٦ — ساعة الحائط | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/ccmKTv4FoYxf9WJa6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScNrGxVeZsoHANklYQ6GA5fdu6GpI_YDbAuCYASCtpnf8Z8Yw/viewform"
+  },
+  {
+   "القسم": 97,
+   "الاسم": "القسم ٩٧ — الروبوت | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/So5DYpLRduv7jDRx7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdo_SW9syDZw0qUlHQ7ojGorUHUqx728H1fMNKpY5dVt7b5cQ/viewform"
+  },
+  {
+   "القسم": 98,
+   "الاسم": "القسم ٩٨ — الميداليات | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/p2VBpUYAZb9oMTDv8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdFvlpCdA-C_knBgXcPKQm_e6kZvO-GP72WCk6Fz1PmbnBrng/viewform"
+  },
+  {
+   "القسم": 99,
+   "الاسم": "القسم ٩٩ — مئذنة المسجد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/9CWLGkUimqEhu5Jd6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdVkKxIu-jfEfIqUxzj0zCSd3mAsI-fiowG2ckmqZsXCBP1-A/viewform"
+  },
+  {
+   "القسم": 100,
+   "الاسم": "القسم ١٠٠ — الملاهي | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/4LBFTEzBdsGM6szk7",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdcEUfsV9orGAQPlmQSmsMV3EjXlK7ndFM_D1X2ZIeJ1N-PWg/viewform"
+  },
+  {
+   "القسم": 101,
+   "الاسم": "القسم ١٠١ — درجة الخبرة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/MszW3HWAPYCEEvwdA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfbsaCjFeSE0wgwIE2cNp8qrSXCJnA2BdHyzX2GR7V-Ge5Txg/viewform"
+  },
+  {
+   "القسم": 102,
+   "الاسم": "القسم ١٠٢ — الموزونة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/CcHyjqhmwHWMma6d9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeUV24A6nvyUice-OsEAnqKiBW35ZY68_5YdDIIX7MtHP50cw/viewform"
+  },
+  {
+   "القسم": 103,
+   "الاسم": "القسم ١٠٣ — مبلغ مصعب | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/phJsKofWPpdohaeq6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfFVONa6-AG2dHUmJ0A5nx4oG6TCWTloDSBgbLVaWzTAobaHA/viewform"
+  },
+  {
+   "القسم": 104,
+   "الاسم": "القسم ١٠٤ — الكتب التاريخية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/oA2qiKtzUTJZaN4H9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScmo4RjHWQFe64l-VxYbiGlzVDSZyrlvYlLYQFuhAPom3PCEA/viewform"
+  },
+  {
+   "القسم": 105,
+   "الاسم": "القسم ١٠٥ — طبق التفاح | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 9,
+   "الرابط المختصر": "https://forms.gle/5ZMH44PjARtEioxS6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScqWJaXeuE7JkaR_qwfkpvMD4qe_afG4db-2SF5hxMZRhGddw/viewform"
+  },
+  {
+   "القسم": 106,
+   "الاسم": "القسم ١٠٦ — هواوي | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/8ASZcSrXQ9pF7PUeA",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScbtLSx1XO5slW7EGMseGPs2kHYGgKLRWX5FkHwwqHF2wxgXQ/viewform"
+  },
+  {
+   "القسم": 107,
+   "الاسم": "القسم ١٠٧ — فيزياء خالد | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/R1SdwCm1cMPnjm337",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSelEuOnPaX7vN-XY9mYN9Fh3hPZLYJerPpasRahOFx075rtTw/viewform"
+  },
+  {
+   "القسم": 108,
+   "الاسم": "القسم ١٠٨ — ساعات رياضة أسماء | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/DALqAz35A8o7h7iE9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfa35kfcURLdXxLzopFjM6zjOKWuo38owS4jDLuTsB69jwfsQ/viewform"
+  },
+  {
+   "القسم": 109,
+   "الاسم": "القسم ١٠٩ — مدن كورونا | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/AfMmKubwmdbrHkdf9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeHQwtcypb2_wZvSBqo8FDTg1vfLG4H6lqIo-AbyOW3dTXUAA/viewform"
+  },
+  {
+   "القسم": 110,
+   "الاسم": "القسم ١١٠ — الكتب الشعرية | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/x9ZS4dbtpvFMwP4g8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScjFEzD79DwKXL0QRJlSxSt9dpU3b5Rs72AJRpqZmDP0c6gUQ/viewform"
+  },
+  {
+   "القسم": 111,
+   "الاسم": "القسم ١١١ — صفوف كورونا | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/w9J4DdAwYctU31cC9",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfLS7MiV_kMtCi3GrVbQmzC36e2VRRSiv02N5xSOA72tnwTEQ/viewform"
+  },
+  {
+   "القسم": 112,
+   "الاسم": "القسم ١١٢ — شطائر اللحم | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/m8uCM7Jrrc1KJpAr8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSejG9LSzZjJbalYzb5tvcgxt_oJoakuYePtIqJGYVyW3Ox4rg/viewform"
+  },
+  {
+   "القسم": 113,
+   "الاسم": "القسم ١١٣ — النجمة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/1MZGNjGCJi5dooiP8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSc92RL0tbOBk6mNd3QvbJJ-tEibL14hQBusMfjOA0OjQ0-RHg/viewform"
+  },
+  {
+   "القسم": 114,
+   "الاسم": "القسم ١١٤ — كعكة هند | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/9UMX7PkRRaJWVfuL6",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSeILBTWF7_IcylnBUwEnRD0WxAWcHJ9slBnqL7pnnNVOFNYNw/viewform"
+  },
+  {
+   "القسم": 115,
+   "الاسم": "القسم ١١٥ — الشاورما | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/UeDx2xVLw857zWUD8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLScpIs88HmZhRDFnKv42NikPC3mH2x52_NwkFJUP99e8Z1Ck9Q/viewform"
+  },
+  {
+   "القسم": 116,
+   "الاسم": "القسم ١١٦ — الفنادق | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 11,
+   "الرابط المختصر": "https://forms.gle/ZUZe7GXv7BVJQX818",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSfQd1bBti_16xXUCBs4dfh9QxpnpbJNb9BYA9G-PuI5YtbApQ/viewform"
+  },
+  {
+   "القسم": 117,
+   "الاسم": "القسم ١١٧ — فطور النساء | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/ZLcD3BS3RQd69nXD8",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSdoPPVpF0S7E8k7LrRQk_IlL8Il3MWNWEQb52pzLMyv9Ta4vg/viewform"
+  },
+  {
+   "القسم": 118,
+   "الاسم": "القسم ١١٨ — المواد المفضلة | المتميز في القدرات الكمي",
+   "عدد الأسئلة": 10,
+   "الرابط المختصر": "https://forms.gle/DQbWH1qXDmPZHHN99",
+   "الرابط الكامل": "https://docs.google.com/forms/d/e/1FAIpQLSc5jJa34M7XkwMzp19Bbsq-X7koBzQ9fvpsiMgffF264ruZvA/viewform"
+  }
+ ]
+}

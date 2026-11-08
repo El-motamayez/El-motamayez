@@ -16,7 +16,7 @@
     "flagged": 0,
     "unknown": []
   },
-  "outputBytes": 11227,
+  "outputBytes": 11284,
   "ranges": [
     {
       "from": 1,
@@ -88,6 +88,49 @@
           "from": 11,
           "to": 20,
           "count": 10
+        }
+      ]
+    },
+    {
+      "id": "aqsam",
+      "name": "الأقسام الحديثة",
+      "sourceFile": "data/source/الأقسام الحديثة.json",
+      "output": "assets/data/aqsam.json",
+      "sourceRecords": 118,
+      "published": 118,
+      "excluded": 0,
+      "issues": [],
+      "outputBytes": 20352,
+      "ranges": [
+        {
+          "from": 1,
+          "to": 20,
+          "count": 20
+        },
+        {
+          "from": 21,
+          "to": 40,
+          "count": 20
+        },
+        {
+          "from": 41,
+          "to": 60,
+          "count": 20
+        },
+        {
+          "from": 61,
+          "to": 80,
+          "count": 20
+        },
+        {
+          "from": 81,
+          "to": 100,
+          "count": 20
+        },
+        {
+          "from": 101,
+          "to": 118,
+          "count": 18
         }
       ]
     }

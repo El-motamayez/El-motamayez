@@ -36,7 +36,7 @@
 .btn--primary {
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow-accent);
+  box-shadow: inset 0 0 0 1px rgba(235, 203, 126, 0.35), var(--shadow-accent);
 }
 
 .btn--primary:hover {
@@ -69,12 +69,12 @@
 .btn--secondary {
   background: var(--surface);
   color: var(--ink);
-  border-color: var(--border-strong);
+  border-color: var(--tile-edge-hover);
 }
 
 .btn--secondary:hover {
-  background: var(--surface-2);
-  border-color: var(--ink-3);
+  background: var(--gold-soft);
+  border-color: var(--gold-500);
 }
 
 .btn--ghost {
@@ -143,6 +143,8 @@
 
 /* --------------------------------------------------------------------------
    Header
+   A navy ribbon with a gold thread above the bar — the banner's two colours
+   in five pixels — and a gold hairline under it.
    -------------------------------------------------------------------------- */
 
 .site-header {
@@ -152,14 +154,33 @@
   background: var(--header-bg);
   backdrop-filter: saturate(1.6) blur(14px);
   -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  border-block-end: 1px solid var(--border);
+  box-shadow: 0 10px 24px -20px rgba(10, 35, 82, 0.45);
+}
+
+.site-header::before {
+  content: "";
+  display: block;
+  height: 5px;
+  background: linear-gradient(90deg, var(--navy-800), var(--navy-600) 50%, var(--navy-800));
+  box-shadow: inset 0 -1px 0 var(--gold-500);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-500) 25%, var(--gold-500) 75%, transparent);
+  opacity: 0.75;
+  pointer-events: none;
 }
 
 .header__inner {
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-  min-height: var(--header-h);
+  min-height: calc(var(--header-h) - 5px);
 }
 
 .brand {
@@ -174,8 +195,8 @@
 /* The mark is a white disc (see --seal-*): a hairline gold ring and a soft
    tinted shadow lift it off the translucent header in either theme. */
 .brand__mark {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   flex: none;
   border-radius: 50%;
   background: #fff;
@@ -187,25 +208,31 @@
   transform: rotate(-6deg) scale(1.04);
 }
 
+/* A gold thread stands between the mark and the words, as on the banner. */
 .brand__text {
   display: flex;
   flex-direction: column;
   gap: 1px;
   min-width: 0;
+  padding-inline-start: var(--sp-3);
+  border-inline-start: 1px solid transparent;
+  border-image: linear-gradient(180deg, transparent, var(--gold-500), transparent) 1;
 }
 
 .brand__name {
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
 .brand__sub {
   font-size: var(--fs-xs);
+  font-weight: 600;
   line-height: 1.2;
-  color: var(--ink-3);
+  color: var(--gold-ink);
   white-space: nowrap;
 }
 
@@ -217,24 +244,44 @@
 }
 
 .nav a {
+  position: relative;
   padding: var(--sp-2) var(--sp-3);
   border-radius: var(--r-md);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
   text-decoration: none;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease);
 }
 
-.nav a:hover {
-  background: var(--surface-sunken);
-  color: var(--ink);
+/* Gold underline that grows from the centre on hover and focus. */
+.nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--sp-3);
+  inset-block-end: 4px;
+  height: 2px;
+  border-radius: var(--r-full);
+  background: var(--gold-500);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dur) var(--ease);
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--accent);
+}
+
+.nav a:hover::after,
+.nav a:focus-visible::after,
+.nav a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .nav a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 600;
-  background: var(--surface-sunken);
+  color: var(--accent);
 }
 
 .header__actions {
@@ -258,6 +305,10 @@
     height: 42px;
   }
 
+  .brand__name {
+    font-size: 1.15rem;
+  }
+
   .nav {
     position: absolute;
     inset-block-start: calc(var(--header-h) - 2px);
@@ -268,7 +319,7 @@
     gap: 2px;
     padding: var(--sp-2);
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--tile-edge-hover);
     border-radius: var(--r-lg);
     box-shadow: var(--shadow-3);
   }
@@ -286,7 +337,16 @@
 
   .nav a {
     padding: var(--sp-3);
-    font-size: var(--fs-md);
+    font-size: 1.15rem;
+  }
+
+  .nav a::after {
+    display: none;
+  }
+
+  .nav a:hover,
+  .nav a[aria-current="page"] {
+    background: var(--gold-soft);
   }
 
   .nav-toggle {
@@ -299,48 +359,221 @@
 }
 
 /* --------------------------------------------------------------------------
-   Hero
-   Phones: the seal sits above a centred column. From 900px the hero splits —
-   copy and search on the reading side (right), the seal on the left.
+   Hero — the banner
+   Cream upper half: the brand coin and the teacher's seal at the two edges,
+   the title between them, a gold rule, the subtitle and the tagline pill.
+   A gold-edged wave hands over to the navy band, which carries the work:
+   the search, the four collection plaques, the figures and the motto.
    -------------------------------------------------------------------------- */
 
 .hero {
   position: relative;
   isolation: isolate;
-  background-image: var(--hero-wash);
-  border-block-end: 1px solid var(--border);
   overflow: hidden;
 }
 
-/* A faint dot grid, faded out towards the reading side so it never sits
-   behind body copy. */
-.hero::before {
+/* ---- The cream half -------------------------------------------------------- */
+
+.hero__top {
+  position: relative;
+  background: var(--hero-top);
+}
+
+/* A faint dot lattice in the two upper corners, as on the artwork. */
+.hero__top::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(var(--dots) 1.1px, transparent 1.4px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(65% 85% at 18% 45%, #000, transparent 72%);
-  mask-image: radial-gradient(65% 85% at 18% 45%, #000, transparent 72%);
+  z-index: 0;
+  background-image: radial-gradient(var(--dots) 1.2px, transparent 1.5px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(28% 45% at 0% 35%, #000, transparent 70%),
+    radial-gradient(28% 45% at 100% 35%, #000, transparent 70%);
+  mask-image: radial-gradient(28% 45% at 0% 35%, #000, transparent 70%),
+    radial-gradient(28% 45% at 100% 35%, #000, transparent 70%);
   pointer-events: none;
 }
 
-.hero__inner {
+.hero__intro {
+  position: relative;
+  z-index: 1;
   display: grid;
-  justify-items: center;
-  gap: var(--sp-6);
-  /* The bottom padding leaves room for the quick-access tiles, which overlap
-     the hero's lower edge. */
-  padding-block: clamp(var(--sp-6), 4vw, var(--sp-10))
-    calc(clamp(var(--sp-8), 5vw, var(--sp-12)) + var(--sp-8));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "coin seal"
+    "copy copy";
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+  /* The bottom padding leaves room for the wave, so the pill rides its low
+     middle rather than the band's flat edge. */
+  padding-block: var(--sp-5) calc(var(--seam-h) + var(--sp-3));
   text-align: center;
 }
 
+.hero {
+  --seam-h: clamp(2.75rem, 7vw, 6.5rem);
+}
+
+.hero__coin {
+  grid-area: coin;
+  justify-self: start;
+}
+
+.hero__brand {
+  position: relative;
+  grid-area: seal;
+  justify-self: end;
+  margin: 0;
+}
+
 .hero__copy {
-  width: 100%;
-  max-width: 640px;
+  grid-area: copy;
   min-width: 0;
+}
+
+/* The brand in the printed artwork's own hand: heavy display letters in
+   navy with a gold rim. text-shadow rather than -webkit-text-stroke on
+   purpose — Arabic glyphs are built from overlapping contours and a stroke
+   draws every overlap inside the letters. */
+.hero__title {
+  margin-block-end: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.2rem + 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: 0;
+  color: var(--title-ink);
+  text-shadow: var(--title-rim);
+  text-wrap: balance;
+}
+
+.hero__sub {
+  margin-block-start: var(--sp-1);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 0.9rem + 2.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+  word-spacing: 0.08em;
+}
+
+.hero__sub a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero__sub a:hover {
+  color: var(--accent);
+}
+
+.hero__sub span {
+  display: block;
+  font-size: 0.72em;
+  color: var(--gold-ink);
+  font-weight: 700;
+}
+
+.hero__pill {
+  display: inline-block;
+  max-width: 100%;
+  margin-block-start: var(--sp-4);
+  padding: 0.3em 1.3em;
+  border-radius: var(--r-full);
+  background: var(--pill-bg);
+  box-shadow: var(--pill-shadow);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 0.9rem + 1vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--plaque-ink);
+  text-wrap: balance;
+  word-spacing: 0.06em;
+}
+
+/* ---- Ornaments ------------------------------------------------------------- */
+
+/* A gold diamond: the identity's one glyph. Sized by font-size. */
+.diamond {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #f8e5a6, var(--gold-500) 55%, var(--gold-700));
+  box-shadow: 0 0 0 1px rgba(181, 136, 59, 0.35);
+}
+
+/* Rule: long line, short line, diamond, mirrored. Each outer line fades
+   away from the centre, whichever side of the row it lands on. */
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  margin-block: var(--sp-2) var(--sp-3);
+  font-size: clamp(0.6rem, 2vw, 0.95rem);
+}
+
+.rule i {
+  display: block;
+  height: 2px;
+  border-radius: var(--r-full);
+  background: var(--gold-rule);
+}
+
+.rule i:first-child,
+.rule i:last-child {
+  width: clamp(3rem, 12vw, 13rem);
+}
+
+.rule i:first-child {
+  background: linear-gradient(90deg, var(--gold-600), transparent);
+}
+
+.rule i:last-child {
+  background: linear-gradient(90deg, transparent, var(--gold-600));
+}
+
+.rule i:nth-child(2),
+.rule i:nth-child(4) {
+  width: clamp(1.25rem, 4vw, 4rem);
+}
+
+.rule--sm {
+  font-size: 0.55rem;
+  margin-block: var(--sp-2) 0;
+}
+
+.rule--sm i:first-child,
+.rule--sm i:last-child {
+  width: clamp(2.5rem, 8vw, 5rem);
+  height: 1px;
+}
+
+.rule--sm i:nth-child(2),
+.rule--sm i:nth-child(4) {
+  display: none;
+}
+
+/* Rosettes and dot lattices: decoration only, hidden from assistive tech. */
+.deco {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--gold-500);
+  opacity: 0.22;
+}
+
+.deco--rosette {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.hero__band .deco {
+  color: #6f8fc4;
+  opacity: 0.5;
 }
 
 .eyebrow {
@@ -350,73 +583,28 @@
   padding: var(--sp-1) var(--sp-3);
   margin-block-end: var(--sp-4);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--tile-edge);
   border-radius: var(--r-full);
   font-size: var(--fs-xs);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-2);
   box-shadow: var(--shadow-1);
 }
 
 .eyebrow::before {
   content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 3px var(--gold-soft);
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--gold-500);
   flex: none;
 }
 
-.hero__title {
-  margin-block-end: var(--sp-4);
-  font-size: var(--fs-hero);
-  line-height: 1.22;
-  letter-spacing: -0.015em;
-}
-
-/* A gold marker stroke behind the key phrase rather than an underline, which
-   would collide with Arabic descenders. */
-.hero__title em {
-  font-style: normal;
-  color: var(--accent);
-  background-image: linear-gradient(var(--highlight), var(--highlight));
-  background-repeat: no-repeat;
-  background-size: 100% 0.3em;
-  background-position: 0 86%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding-inline: 0.06em;
-}
-
-:root[data-theme="dark"] .hero__title em {
-  /* The accent gold is the action colour here; display type takes the paler
-     tint so it still separates from the gold wash behind it. */
-  color: var(--gold-ink);
-}
-
-.hero__lead {
-  max-width: 52ch;
-  text-wrap: balance;
-  margin-inline: auto;
-  margin-block-end: var(--sp-6);
-  font-size: var(--fs-lg);
-  line-height: var(--lh-snug);
-  color: var(--ink-2);
-}
-
-/* ---- Seal (the logo) ------------------------------------------------------- */
-
-.hero__brand {
-  position: relative;
-  order: -1;
-  margin: 0;
-  padding-block-end: var(--sp-4);
-}
+/* ---- Seals: the brand coin and the teacher's portrait --------------------- */
 
 .seal {
   position: relative;
-  width: 116px;
+  width: clamp(84px, 20vw, 118px);
   aspect-ratio: 1;
   max-width: 100%;
   padding: 5px;
@@ -444,13 +632,13 @@
 }
 
 .seal::before {
-  inset: -12px;
+  inset: -10px;
   border: 1.5px dashed var(--seal-line);
   animation: orbit 90s linear infinite;
 }
 
 .seal::after {
-  inset: -24px;
+  inset: -20px;
   border: 1px solid var(--seal-line);
   opacity: 0.45;
 }
@@ -461,35 +649,59 @@
   }
 }
 
+/* The coin's ring turns the other way, so the two never read as one motion. */
+.seal--coin::before {
+  animation-direction: reverse;
+}
+
 .seal__caption {
   position: absolute;
-  inset-block-end: 0;
+  inset-block-end: -14px;
   inset-inline: -100%;
   margin-inline: auto;
   width: max-content;
+  max-width: 60vw;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-1);
   padding: 3px var(--sp-3);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--tile-edge-hover);
   border-radius: var(--r-full);
   box-shadow: var(--shadow-2);
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .seal__caption span {
   font-weight: 500;
-  color: var(--ink-3);
+  color: var(--gold-ink);
 }
 
-@media (min-width: 560px) and (max-width: 899px) {
+@media (max-width: 559px) {
+  .seal__caption {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero__intro {
+    grid-template-columns: minmax(170px, 230px) minmax(0, 1fr) minmax(170px, 230px);
+    grid-template-areas: "coin copy seal";
+    gap: var(--sp-6);
+    padding-block: var(--sp-8) calc(var(--seam-h) + var(--sp-2));
+  }
+
+  .hero__coin,
+  .hero__brand {
+    justify-self: center;
+  }
+
   .seal {
-    width: 148px;
-    padding: 7px;
+    width: clamp(170px, 16vw, 220px);
+    padding: 8px;
   }
 
   .seal::before {
@@ -499,45 +711,6 @@
   .seal::after {
     inset: -32px;
   }
-}
-
-@media (min-width: 900px) {
-  .hero__inner {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    align-items: center;
-    justify-items: stretch;
-    gap: clamp(var(--sp-8), 5vw, var(--sp-16));
-    padding-block: clamp(var(--sp-10), 5vw, var(--sp-16))
-      calc(clamp(var(--sp-10), 5vw, var(--sp-16)) + var(--sp-8));
-    text-align: start;
-  }
-
-  .hero__copy {
-    max-width: none;
-  }
-
-  .hero__lead {
-    margin-inline: 0;
-  }
-
-  .hero__brand {
-    order: 0;
-    justify-self: center;
-    padding-block-end: var(--sp-6);
-  }
-
-  .seal {
-    width: clamp(260px, 25vw, 330px);
-    padding: 10px;
-  }
-
-  .seal::before {
-    inset: -22px;
-  }
-
-  .seal::after {
-    inset: -44px;
-  }
 
   .seal__caption {
     padding: var(--sp-2) var(--sp-4);
@@ -545,24 +718,82 @@
   }
 }
 
-/* ---- Search --------------------------------------------------------------- */
+/* ---- The wave between the halves ----------------------------------------- */
+
+.seam {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  z-index: 1;
+  width: 100%;
+  height: var(--seam-h);
+  pointer-events: none;
+}
+
+.seam__navy {
+  fill: var(--band-top);
+}
+
+.seam__pale {
+  fill: var(--seam-pale);
+  opacity: 0.6;
+}
+
+/* ---- The navy band --------------------------------------------------------- */
+
+.hero__band {
+  position: relative;
+  background: var(--band-bg);
+  color: var(--band-ink);
+}
+
+.hero__band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--band-glow);
+  pointer-events: none;
+}
+
+.hero__band-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-5);
+  padding-block: var(--sp-5) clamp(var(--sp-8), 6vw, var(--sp-12));
+}
+
+/* Gold ribbons sweeping through the band's bottom corners. */
+.ribbons {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  width: 100%;
+  height: clamp(2.5rem, 7vw, 7rem);
+  pointer-events: none;
+}
+
+/* ---- Search ---------------------------------------------------------------- */
 
 .search {
   position: relative;
   display: flex;
   align-items: center;
   gap: var(--sp-2);
+  width: 100%;
+  max-width: 720px;
   padding: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-3), var(--shadow-1);
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.4) inset;
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
 .search:focus-within {
-  border-color: var(--focus);
-  box-shadow: var(--shadow-3), 0 0 0 4px var(--focus-halo);
+  border-color: var(--gold-400);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(217, 177, 101, 0.35);
 }
 
 .search__icon {
@@ -570,7 +801,7 @@
   width: 20px;
   height: 20px;
   margin-inline-start: var(--sp-3);
-  color: var(--ink-3);
+  color: var(--navy-500);
 }
 
 .search__input {
@@ -580,17 +811,24 @@
   border: 0;
   background: transparent;
   font-size: var(--fs-lg);
+  color: var(--navy-800);
   outline: none;
 }
 
 .search__input::placeholder {
-  color: var(--ink-3);
+  color: #6b7a90;
   font-size: var(--fs-md);
 }
 
 /* The clear button sits inside the field; it is only shown when there is text. */
 .search__clear {
   flex: none;
+  color: var(--navy-500);
+}
+
+.search__clear:hover {
+  background: var(--paper-300);
+  color: var(--navy-800);
 }
 
 .search__clear[hidden] {
@@ -601,13 +839,24 @@
   flex: none;
   min-height: 46px;
   padding-inline: var(--sp-5);
-  border-radius: 12px;
+  border-radius: 13px;
+  background: var(--navy-700);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(235, 203, 126, 0.4);
+}
+
+.search__submit:hover {
+  background: var(--navy-600);
+}
+
+.search__submit .icon {
+  color: var(--gold-300);
 }
 
 .hero__hint {
-  margin-block-start: var(--sp-3);
+  margin-block-start: calc(-1 * var(--sp-3));
   font-size: var(--fs-xs);
-  color: var(--ink-3);
+  color: var(--band-ink-2);
 }
 
 kbd {
@@ -625,20 +874,26 @@ kbd {
   color: var(--ink-2);
 }
 
-/* ---- Hero stats ----------------------------------------------------------- */
+.hero__band kbd {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+/* ---- Figures ----------------------------------------------------------------- */
 
 .hero__stats {
   display: grid;
-  /* Four figures: two per row on a phone, one row from the tablet up. */
+  /* Two per row on a phone, one row from the tablet up. */
   grid-template-columns: repeat(2, auto);
   justify-content: center;
   row-gap: var(--sp-3);
-  margin-block-start: var(--sp-6);
+  margin-block-start: var(--sp-2);
 }
 
 @media (min-width: 620px) {
   .hero__stats {
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(5, auto);
     row-gap: 0;
   }
 }
@@ -646,73 +901,110 @@ kbd {
 .hero__stats li {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 2px;
-  padding-inline: clamp(var(--sp-3), 3vw, var(--sp-6));
+  padding-inline: clamp(var(--sp-3), 3vw, var(--sp-7, 1.75rem));
   font-size: var(--fs-xs);
   line-height: 1.4;
-  color: var(--ink-3);
+  color: var(--band-ink-2);
+  text-align: center;
 }
 
 .hero__stats li + li {
-  border-inline-start: 1px solid var(--border-strong);
+  border-inline-start: 1px solid var(--band-line);
+}
+
+.hero__stats li[hidden] {
+  display: none;
 }
 
 /* While the figures sit two per row, the one that opens a row must not carry
-   a divider — it would hang off the left edge with nothing beside it. */
+   a divider — it would hang off the edge with nothing beside it. */
 @media (max-width: 619px) {
   .hero__stats li:nth-child(odd) {
     border-inline-start: 0;
   }
 }
 
-/* The shortlist is the figure worth reading twice. */
-.hero__stats-key b {
-  color: var(--accent-tint-ink);
-}
-
 .hero__stats b {
-  font-size: var(--fs-2xl);
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--ink);
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--gold-300);
+  letter-spacing: 0;
 }
 
 /* The date is a phrase, not a figure — keep it from dwarfing the counts. */
 .hero__stats li:last-child b {
-  font-size: var(--fs-lg);
+  font-size: 1.2rem;
   line-height: 1.75;
 }
 
-@media (min-width: 900px) {
-  .hero__stats {
-    justify-content: start;
-    margin-block-start: var(--sp-8);
-  }
+/* The shortlist is the figure worth reading twice. */
+.hero__stats-key b {
+  color: #fff;
+}
 
-  .hero__stats li:first-child {
-    padding-inline-start: 0;
+/* ---- Motto ------------------------------------------------------------------ */
+
+.hero__motto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  width: 100%;
+  margin-block-start: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1rem + 1vw, 1.7rem);
+  font-weight: 600;
+  color: #f7efe0;
+  word-spacing: 0.08em;
+  text-align: center;
+}
+
+.hero__motto .diamond {
+  font-size: 0.6em;
+}
+
+.motto__line {
+  display: none;
+  height: 2px;
+  width: clamp(3rem, 9vw, 9rem);
+  border-radius: var(--r-full);
+}
+
+.motto__line:first-child {
+  background: linear-gradient(90deg, var(--gold-300), transparent);
+}
+
+.motto__line:last-child {
+  background: linear-gradient(90deg, transparent, var(--gold-300));
+}
+
+@media (min-width: 560px) {
+  .motto__line {
+    display: block;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Collections — التأسيس · الإصدارات · النماذج
-   Three cards that switch everything below them. Phones: three narrow
-   columns, each a centred stack — icon, figure, name. From 720px each card
-   lies down: icon, name, and the figure at the far end.
+   Collections — التأسيس · الإصدارات · النماذج · الأقسام
+   Four plaques in the navy band, cream-faced with a metallic gold edge, each
+   switching everything below it. Two per row on a phone, four from 900px.
    -------------------------------------------------------------------------- */
 
-/* Pulled up over the hero's bottom edge: choosing a collection is the first
-   thing to do after arriving, so it takes the place the tiles used to. */
 .collections {
-  position: relative;
-  z-index: 2;
-  margin-block-start: calc(-1 * var(--sp-10));
+  width: 100%;
+}
+
+.collections[hidden] {
+  display: none;
 }
 
 .collections__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sp-3);
   margin: 0;
   padding: 0;
@@ -728,6 +1020,8 @@ kbd {
   display: none;
 }
 
+/* Two backgrounds clipped to the padding and border boxes give a gradient
+   border that still follows border-radius, which border-image cannot do. */
 .collection {
   position: relative;
   flex: 1 1 auto;
@@ -735,54 +1029,56 @@ kbd {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
-  min-height: 136px;
-  padding: var(--sp-4) var(--sp-2);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-2);
+  min-height: 156px;
+  padding: var(--sp-4) var(--sp-2) var(--sp-5);
+  border: 3px solid transparent;
+  border-radius: 1.25rem;
+  background: var(--plaque-face) padding-box, var(--gold-metal) border-box;
+  box-shadow: var(--plaque-shadow);
   text-align: center;
   text-decoration: none;
-  color: var(--ink);
-  overflow: hidden;
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
-    transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  color: var(--plaque-ink);
+  overflow: visible;
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
 .collection:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-3);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: var(--plaque-shadow), 0 0 0 4px rgba(217, 177, 101, 0.22);
 }
 
 .collection:active {
   transform: translateY(0);
 }
 
+.collection:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
 .collection__icon {
-  order: 0;
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px;
-  height: 40px;
-  margin-block-end: var(--sp-1);
-  border-radius: 12px;
-  background: var(--surface-sunken);
-  color: var(--ink-2);
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  width: 44px;
+  height: 44px;
+  margin-block-end: var(--sp-2);
+  border-radius: 13px;
+  background: var(--coin-bg);
+  color: var(--coin-ink);
+  box-shadow: inset 0 0 0 1px var(--coin-ring), 0 8px 16px -10px rgba(10, 35, 82, 0.7);
 }
 
 .collection__count {
   order: 1;
-  font-size: var(--fs-2xl);
-  font-weight: 700;
-  line-height: 1.15;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  color: var(--plaque-ink);
 }
 
 .collection__text {
@@ -791,41 +1087,43 @@ kbd {
   flex-direction: column;
   align-items: center;
   min-width: 0;
+  margin-block-start: 4px;
 }
 
 .collection__name {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--plaque-ink);
 }
 
 .collection__sub {
   font-size: var(--fs-xs);
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--ink-3);
+  color: var(--plaque-ink-2);
 }
 
-/* The open collection: the navy action colour (gold in the dark theme),
-   a doubled edge, and the icon filled in. */
+/* The open collection: a white halo inside a gold ring, and a navy tag. */
 .collection[aria-current="page"] {
-  border-color: var(--accent);
-  background: linear-gradient(180deg, var(--accent-soft), transparent 75%), var(--surface);
-  box-shadow: 0 0 0 1px var(--accent), var(--shadow-accent), var(--shadow-2);
+  box-shadow: var(--plaque-shadow), 0 0 0 3px rgba(255, 255, 255, 0.6), 0 0 0 6px var(--gold-500);
 }
 
-.collection[aria-current="page"]:hover {
-  border-color: var(--accent);
-}
-
-.collection[aria-current="page"] .collection__icon {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-.collection[aria-current="page"] .collection__count,
-.collection[aria-current="page"] .collection__name {
-  color: var(--accent-tint-ink);
+.collection[aria-current="page"]::after {
+  content: "معروضة الآن";
+  position: absolute;
+  inset-block-start: -12px;
+  inset-inline-end: var(--sp-3);
+  padding: 2px 10px;
+  border-radius: var(--r-full);
+  background: var(--coin-bg);
+  color: var(--coin-ink);
+  box-shadow: inset 0 0 0 1px var(--coin-ring), 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
 }
 
 /* How much of that collection is done: a thin gold track along the bottom,
@@ -833,7 +1131,7 @@ kbd {
    rounded corners never clip a small share away. */
 .collection__bar {
   position: absolute;
-  inset-inline: var(--sp-4);
+  inset-inline: var(--sp-5);
   inset-block-end: var(--sp-2);
   height: 4px;
   border-radius: var(--r-full);
@@ -841,72 +1139,57 @@ kbd {
 }
 
 .collection--started .collection__bar {
-  background: var(--surface-sunken);
+  background: rgba(15, 39, 67, 0.12);
+}
+
+:root[data-theme="dark"] .collection--started .collection__bar {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .collection__fill {
   display: block;
   width: 0;
   height: 100%;
-  background: linear-gradient(90deg, var(--gold), var(--gold-400));
+  background: linear-gradient(90deg, var(--gold-600), var(--gold-400));
   transition: width var(--dur-slow) var(--ease);
 }
 
-@media (min-width: 420px) {
-  .collection__name {
-    font-size: var(--fs-md);
+@media (min-width: 900px) {
+  .collections__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-4);
   }
-}
 
-@media (min-width: 720px) {
   .collection {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: var(--sp-3);
-    min-height: 92px;
-    padding: var(--sp-4) var(--sp-5);
-    text-align: start;
+    min-height: 172px;
+    padding: var(--sp-5) var(--sp-3) var(--sp-6);
   }
 
   .collection__icon {
-    width: 48px;
-    height: 48px;
-    margin: 0;
-    border-radius: 14px;
-  }
-
-  .collection__text {
-    order: 1;
-    align-items: flex-start;
-  }
-
-  .collection__name {
-    font-size: var(--fs-lg);
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
   }
 
   .collection__count {
-    order: 2;
-    margin-inline-start: auto;
-    padding-inline-start: var(--sp-2);
-    font-size: 2rem;
+    font-size: 2.5rem;
+  }
+
+  .collection__name {
+    font-size: 1.35rem;
   }
 }
 
 /* --------------------------------------------------------------------------
    Quick access
+   White tiles edged in gold under the band: the shortlist, resume, what is
+   left, favourites, a random form.
    -------------------------------------------------------------------------- */
 
-/* Pulled up over the hero's bottom edge so the tiles read as the first
-   thing to do after searching, not as a separate band — unless the
-   collection cards above have taken that place. */
 .quick {
   position: relative;
   z-index: 2;
-  margin-block-start: calc(-1 * var(--sp-10));
-}
-
-.collections:not([hidden]) + .quick {
-  margin-block-start: var(--sp-3);
+  margin-block-start: var(--sp-6);
 }
 
 .quick__grid {
@@ -923,15 +1206,16 @@ kbd {
 }
 
 .tile {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
   min-height: 76px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-2);
+  border: 1px solid var(--tile-edge);
+  border-radius: 1.1rem;
+  box-shadow: var(--tile-shadow);
   text-align: start;
   text-decoration: none;
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
@@ -939,8 +1223,8 @@ kbd {
 }
 
 .tile:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-3);
+  border-color: var(--tile-edge-hover);
+  box-shadow: var(--tile-shadow-hover);
   transform: translateY(-2px);
 }
 
@@ -955,19 +1239,21 @@ kbd {
   height: 42px;
   flex: none;
   border-radius: 12px;
-  background: var(--surface-sunken);
-  color: var(--ink-2);
+  background: var(--coin-bg);
+  color: var(--coin-ink);
+  box-shadow: inset 0 0 0 1px var(--coin-ring);
 }
 
-/* "Resume" is the one tile that knows where you are — it gets the strong
-   navy surface. */
+/* "Resume" is the one tile that knows where you are — it gets the navy field. */
 .tile--accent {
   background: var(--strong-bg);
   border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(235, 203, 126, 0.4), var(--tile-shadow);
 }
 
 .tile--accent:hover {
   border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(235, 203, 126, 0.7), var(--tile-shadow-hover);
 }
 
 .tile--accent .tile__label {
@@ -981,11 +1267,13 @@ kbd {
 .tile--accent .tile__icon {
   background: var(--strong-icon-bg);
   color: var(--strong-icon);
+  box-shadow: inset 0 0 0 1px rgba(235, 203, 126, 0.35);
 }
 
 .tile--gold .tile__icon {
-  background: var(--gold-soft);
-  color: var(--gold-ink);
+  background: var(--gold-metal);
+  color: var(--navy-800);
+  box-shadow: none;
 }
 
 /* ---- The shortlist tile ----------------------------------------------------
@@ -998,7 +1286,7 @@ kbd {
 .tile--key {
   grid-column: 1 / -1;
   background: linear-gradient(135deg, var(--accent-soft), transparent 65%), var(--surface);
-  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--tile-edge));
 }
 
 .tile--key[hidden] {
@@ -1008,6 +1296,7 @@ kbd {
 .tile--key .tile__icon {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent-tint-ink);
+  box-shadow: none;
 }
 
 .tile--key .tile__label {
@@ -1065,8 +1354,8 @@ kbd {
   width: 16px;
   height: 16px;
   margin-inline-start: auto;
-  color: var(--ink-3);
-  opacity: 0.7;
+  color: var(--gold-600);
+  opacity: 0.8;
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
@@ -1075,7 +1364,7 @@ kbd {
 }
 
 .tile--accent .tile__go {
-  color: var(--strong-ink-2);
+  color: var(--gold-300);
 }
 
 /* A link tile has no href until the data has loaded. */
@@ -1085,9 +1374,10 @@ a.tile:not([href]) {
 
 .tile__label {
   display: block;
-  font-size: var(--fs-md);
-  font-weight: 600;
-  line-height: 1.3;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
   color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1113,9 +1403,10 @@ a.tile:not([href]) {
   gap: var(--sp-3) var(--sp-4);
   margin-block-start: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  background: var(--surface-2);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--tile-edge);
+  border-radius: 1.1rem;
+  box-shadow: var(--tile-shadow);
 }
 
 /* Two tracks — everything, then the shortlist. They share one grid so the
@@ -1227,21 +1518,60 @@ a.tile:not([href]) {
 
 .toolbar__heading h2::before {
   content: "";
-  width: 4px;
-  height: 0.95em;
-  border-radius: 2px;
-  background: linear-gradient(var(--gold), var(--accent));
+  width: 0.5em;
+  height: 0.5em;
+  flex: none;
+  transform: rotate(45deg);
+  background: var(--gold-metal);
+  box-shadow: 0 0 0 1px rgba(181, 136, 59, 0.35);
 }
 
 .result-count {
-  font-size: var(--fs-sm);
-  color: var(--ink-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
   white-space: nowrap;
+}
+
+.result-count::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  flex: none;
+  transform: rotate(45deg);
+  background: var(--gold-metal);
+  box-shadow: 0 0 0 1px rgba(181, 136, 59, 0.35);
 }
 
 .result-count b {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+}
+
+/* Centred section title in the banner's display face, with its gold rule. */
+.section-head {
+  margin-block-end: var(--sp-5);
+  text-align: center;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.section-head p {
+  max-width: 60ch;
+  margin-inline: auto;
+  margin-block-start: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
 }
 
 .toolbar__controls {
@@ -1279,7 +1609,7 @@ a.tile:not([href]) {
   background-position: calc(var(--sp-3) + 5px) 50%, calc(var(--sp-3)) 50%;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--tile-edge-hover);
   border-radius: var(--r-md);
   font-size: var(--fs-sm);
   font-weight: 500;
@@ -1298,7 +1628,7 @@ a.tile:not([href]) {
   gap: 2px;
   padding: 3px;
   background: var(--surface-sunken);
-  border: 1px solid var(--border);
+  border: 1px solid var(--tile-edge);
   border-radius: var(--r-md);
 }
 
@@ -1363,18 +1693,19 @@ a.tile:not([href]) {
   min-height: 34px;
   padding: 0 var(--sp-3);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--tile-edge-hover);
   border-radius: var(--r-full);
   font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--ink-2);
+  font-weight: 600;
+  color: var(--ink);
   white-space: nowrap;
   transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease),
     color var(--dur) var(--ease);
 }
 
 .chip:hover {
-  border-color: var(--border-strong);
+  border-color: var(--gold-500);
+  background: var(--gold-soft);
   color: var(--ink);
 }
 
@@ -1525,6 +1856,8 @@ a.tile:not([href]) {
 
 /* --------------------------------------------------------------------------
    Exam cards
+   White tiles with a gold hairline and a gold thread along the top edge; the
+   number sits in a navy coin, the call to action is navy with a gold ring.
    -------------------------------------------------------------------------- */
 
 .grid {
@@ -1532,7 +1865,7 @@ a.tile:not([href]) {
   /* 220px is chosen so the column count steps 1 / 2 / 3 / 4 at phone / large
      phone / tablet / desktop instead of stalling at 2 across tablet widths. */
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: var(--sp-3);
+  gap: var(--sp-4);
 }
 
 .card {
@@ -1542,56 +1875,55 @@ a.tile:not([href]) {
   gap: var(--sp-3);
   padding: var(--sp-4) var(--sp-4) var(--sp-3);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1);
+  border: 1px solid var(--tile-edge);
+  border-radius: 1.1rem;
+  box-shadow: var(--tile-shadow);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
     transform var(--dur) var(--ease);
 }
 
 .card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-2);
+  border-color: var(--tile-edge-hover);
+  box-shadow: var(--tile-shadow-hover);
   transform: translateY(-2px);
 }
 
 .card:focus-within {
-  border-color: var(--border-strong);
+  border-color: var(--tile-edge-hover);
 }
 
-/* A gold edge on the reading side: grows in on hover, stays on once done. */
+/* The gold thread along the top edge, brightening on hover and once done. */
 .card::before {
   content: "";
   position: absolute;
-  inset-block: var(--sp-4);
-  inset-inline-start: -1px;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--gold);
-  transform: scaleY(0);
-  transition: transform var(--dur-slow) var(--ease);
+  inset-inline: var(--sp-6);
+  inset-block-start: -1px;
+  height: 2px;
+  border-radius: var(--r-full);
+  background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+  opacity: 0.8;
+  transition: opacity var(--dur) var(--ease), inset var(--dur-slow) var(--ease);
 }
 
 .card:hover::before,
 .card--done::before {
-  transform: scaleY(1);
+  opacity: 1;
+  inset-inline: var(--sp-4);
 }
 
-/* A card on the shortlist keeps that edge lit all the time, in the accent
-   rather than the gold — gold already means "done", and a card can be both.
-   When it is, done takes the colour: that is the state the student just
-   changed, and the badge below still says which set the card belongs to. */
+/* A card on the shortlist carries the accent thread; done takes gold back,
+   because that is the state the student just changed. */
 .card--key::before {
-  background: var(--accent);
-  transform: scaleY(1);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 1;
 }
 
 .card--key.card--done::before {
-  background: var(--gold);
+  background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
 }
 
 .card--done {
-  border-color: color-mix(in srgb, var(--gold) 42%, var(--border));
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--tile-edge));
   background: linear-gradient(var(--gold-soft), var(--gold-soft)) padding-box, var(--surface);
 }
 
@@ -1601,26 +1933,33 @@ a.tile:not([href]) {
   gap: var(--sp-2);
 }
 
+/* The number in a navy coin: «إصدار 11», «قسم 7». */
 .card__number {
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--ink-3);
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--coin-bg);
+  color: var(--coin-ink);
+  box-shadow: inset 0 0 0 1px var(--coin-ring);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .card__number b {
-  font-size: var(--fs-xl);
+  font-size: 1rem;
   line-height: 1.2;
-  font-weight: 700;
-  color: var(--ink);
+  font-weight: 800;
+  color: inherit;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
 }
 
-.card--done .card__number b {
-  color: var(--gold-ink);
+.card--done .card__number {
+  background: var(--gold-metal);
+  color: var(--navy-900);
+  box-shadow: none;
 }
 
 .card__flags {
@@ -1631,9 +1970,10 @@ a.tile:not([href]) {
 }
 
 .card__title {
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  line-height: 1.4;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.35;
   color: var(--ink);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1665,19 +2005,50 @@ a.tile:not([href]) {
   gap: 5px;
 }
 
+.card__meta > span > .icon {
+  color: var(--gold-600);
+}
+
 .card__actions {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
   padding-block-start: var(--sp-3);
-  border-block-start: 1px dashed var(--border);
+  border-block-start: 1px solid var(--tile-edge);
   /* Cards in a row stretch to a common height; keep the call to action pinned
      to the bottom edge so the button line stays level across the row. */
   margin-block-start: auto;
 }
 
+/* Navy with a gold ring and a gold arrow, as on the banner's buttons. */
 .card__cta {
   flex: 1 1 auto;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px rgba(235, 203, 126, 0.35);
+}
+
+.card__cta:hover,
+.card__cta:focus-visible {
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px rgba(235, 203, 126, 0.6), var(--shadow-accent);
+}
+
+.card__cta .icon {
+  color: var(--cta-icon);
+}
+
+.card__copy {
+  border-radius: 12px;
+  border-color: var(--tile-edge-hover);
+}
+
+.card__copy:hover {
+  border-color: var(--gold-500);
+  background: var(--gold-soft);
+  color: var(--gold-ink);
 }
 
 .card__status[hidden] {
@@ -1751,8 +2122,16 @@ a.tile:not([href]) {
   transition: transform var(--dur) var(--ease);
 }
 
+.card__fav:hover {
+  color: var(--gold-ink);
+}
+
 .card__fav[aria-pressed="true"] {
-  color: var(--accent-tint-ink);
+  color: var(--gold-600);
+}
+
+:root[data-theme="dark"] .card__fav[aria-pressed="true"] {
+  color: var(--gold-300);
 }
 
 .card__fav[aria-pressed="true"] .icon {
@@ -1771,11 +2150,11 @@ a.tile:not([href]) {
 @keyframes flash {
   0%,
   100% {
-    box-shadow: var(--shadow-1);
+    box-shadow: var(--tile-shadow);
   }
   15%,
   60% {
-    box-shadow: 0 0 0 3px var(--focus-halo), var(--shadow-2);
+    box-shadow: 0 0 0 3px var(--focus-halo), var(--tile-shadow-hover);
   }
 }
 
@@ -1784,8 +2163,8 @@ a.tile:not([href]) {
 .skeleton {
   min-height: 176px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border: 1px solid var(--tile-edge);
+  border-radius: 1.1rem;
   overflow: hidden;
   position: relative;
 }
@@ -1837,9 +2216,10 @@ a.tile:not([href]) {
   gap: var(--sp-3);
   padding: clamp(var(--sp-8), 6vw, var(--sp-16)) var(--sp-4);
   text-align: center;
-  background: var(--surface-2);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--tile-edge);
+  border-radius: 1.25rem;
+  box-shadow: var(--tile-shadow);
 }
 
 .state[hidden] {
@@ -2138,7 +2518,9 @@ a.tile:not([href]) {
 
 .prose h2 {
   margin-block: var(--sp-10) var(--sp-3);
-  font-size: var(--fs-2xl);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
 }
 
 .prose h2:first-child {
@@ -2190,9 +2572,9 @@ a.tile:not([href]) {
 .panel {
   padding: var(--sp-5);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1);
+  border: 1px solid var(--tile-edge);
+  border-radius: 1.1rem;
+  box-shadow: var(--tile-shadow);
 }
 
 .panel + .panel {
@@ -2201,8 +2583,16 @@ a.tile:not([href]) {
 
 .page-head {
   padding-block: clamp(var(--sp-8), 4vw, var(--sp-10));
-  background-image: var(--hero-wash);
-  border-block-end: 1px solid var(--border);
+  background-image: var(--hero-top);
+  border-block-end: 1px solid var(--tile-edge);
+}
+
+.page-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 3.6rem);
+  font-weight: 900;
+  color: var(--title-ink);
+  text-shadow: var(--title-rim);
 }
 
 .breadcrumb {
@@ -2244,72 +2634,179 @@ a.tile:not([href]) {
 
 /* --------------------------------------------------------------------------
    Footer
+   The banner's navy band again, closing the page under the same gold wave
+   (mirrored, so it rises on the other side). The brand sits on a cream
+   plaque, since navy lettering would vanish straight on the field.
+   The wave is drawn with CSS masks so its colours follow the theme without
+   any markup in the three pages that share this footer.
    -------------------------------------------------------------------------- */
 
 .site-footer {
-  margin-block-start: var(--sp-12);
-  padding-block: var(--sp-8);
-  background: var(--bg-alt);
-  border-block-start: 1px solid var(--border);
+  --seam-h: clamp(2.75rem, 6vw, 5.5rem);
+  position: relative;
+  margin-block-start: calc(var(--sp-12) + var(--seam-h));
+  padding-block: var(--sp-8) var(--sp-6);
+  background: var(--band-bg);
+  color: var(--band-ink-2);
+  border: 0;
+}
+
+.site-footer::before,
+.site-footer::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(100% - 1px);
+  height: var(--seam-h);
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  transform: scaleX(-1);
+}
+
+.site-footer::before {
+  background: var(--band-top);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 220' preserveAspectRatio='none'%3E%3Cpath d='M0 32C260 30 360 214 820 216C1250 218 1460 190 1600 72V220H0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 220' preserveAspectRatio='none'%3E%3Cpath d='M0 32C260 30 360 214 820 216C1250 218 1460 190 1600 72V220H0Z'/%3E%3C/svg%3E");
+}
+
+.site-footer::after {
+  background: linear-gradient(90deg, var(--gold-700), var(--gold-300) 35%, var(--gold-500) 70%, rgba(200, 155, 72, 0.2));
+  -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 220' preserveAspectRatio='none'%3E%3Cpath d='M0 12C290 4 380 204 800 214L820 216C360 214 260 30 0 32Z'/%3E%3Cpath d='M1000 214C1300 214 1470 150 1600 50V76C1460 192 1260 220 1000 216Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 220' preserveAspectRatio='none'%3E%3Cpath d='M0 12C290 4 380 204 800 214L820 216C360 214 260 30 0 32Z'/%3E%3Cpath d='M1000 214C1300 214 1470 150 1600 50V76C1460 192 1260 220 1000 216Z'/%3E%3C/svg%3E");
 }
 
 .footer__inner {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-4) var(--sp-6);
+  gap: var(--sp-5) var(--sp-8);
 }
 
 .footer__brand {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 3px solid transparent;
+  border-radius: 1rem;
+  background: var(--plaque-face) padding-box, var(--gold-metal) border-box;
+  box-shadow: var(--plaque-shadow);
+  color: var(--plaque-ink);
 }
 
 .footer__brand img {
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 1px var(--seal-line), var(--shadow-2);
+  box-shadow: 0 0 0 1px var(--seal-line);
 }
 
 .footer__name {
-  font-weight: 700;
-  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--plaque-ink);
 }
 
 .footer__sub {
   font-size: var(--fs-xs);
-  color: var(--ink-3);
+  font-weight: 600;
+  color: var(--plaque-ink-2);
 }
 
 .footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-4);
+  gap: var(--sp-2) var(--sp-5);
   margin-inline-start: auto;
   font-size: var(--fs-sm);
+  font-weight: 600;
 }
 
 .footer__links a {
-  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 32px;
+  color: var(--band-ink-2);
   text-decoration: none;
   border-radius: 4px;
+  transition: color var(--dur) var(--ease);
+}
+
+.footer__links a::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  transform: rotate(45deg);
+  background: var(--gold-400);
 }
 
 .footer__links a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--gold-300);
+}
+
+.footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  width: 100%;
+  font-size: var(--fs-sm);
+}
+
+.footer__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 40px;
+  padding-inline: var(--sp-3);
+  border: 1px solid var(--band-line);
+  border-radius: var(--r-full);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.footer__contact a:hover {
+  border-color: var(--gold-400);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.footer__contact a .icon {
+  color: var(--gold-300);
+}
+
+.footer__contact a[data-kind="whatsapp"] .icon {
+  color: #25d366;
+}
+
+.footer__contact bdi {
+  color: var(--band-ink-2);
 }
 
 .footer__legal {
   width: 100%;
   padding-block-start: var(--sp-4);
-  border-block-start: 1px solid var(--border);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.12);
   font-size: var(--fs-xs);
-  color: var(--ink-3);
+  line-height: 1.7;
+  color: var(--band-ink-3);
+}
+
+.footer__legal + .footer__legal {
+  padding-block-start: 0;
+  border: 0;
+  margin-block-start: calc(-1 * var(--sp-3));
+}
+
+.site-footer :where(a, button):focus-visible {
+  outline-color: var(--gold-300);
 }
 
 /* --------------------------------------------------------------------------
@@ -2406,11 +2903,6 @@ a.tile:not([href]) {
   gap: var(--sp-2);
 }
 
-@media (min-width: 900px) {
-  .hero__hint {
-    justify-content: flex-start;
-  }
-}
 
 /* Results update as you type, so on a phone the submit button collapses to its
    icon rather than eating a third of the field. */
@@ -2548,19 +3040,32 @@ a.tile:not([href]) {
   font-size: var(--fs-2xl);
 }
 
+.section__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+
 .section__title::before {
   content: "";
   flex: none;
-  width: 4px;
-  height: 1em;
-  border-radius: 2px;
-  background: linear-gradient(var(--gold), var(--accent));
+  width: 0.45em;
+  height: 0.45em;
+  transform: rotate(45deg);
+  background: var(--gold-metal);
+  box-shadow: 0 0 0 1px rgba(181, 136, 59, 0.35);
 }
 
 .teacher {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(var(--sp-10), 6vw, var(--sp-16));
-  background: var(--bg-alt);
-  border-block-start: 1px solid var(--border);
+  background: var(--hero-top);
+  border-block-start: 1px solid var(--tile-edge);
+}
+
+.teacher > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .teacher__inner {
@@ -2577,8 +3082,10 @@ a.tile:not([href]) {
 
 .teacher__title {
   margin-block-end: var(--sp-2);
-  font-size: var(--fs-display);
-  line-height: 1.22;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.2;
 }
 
 .teacher__role {
@@ -2649,16 +3156,16 @@ a.tile:not([href]) {
 .credential {
   padding: var(--sp-4);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1);
+  border: 1px solid var(--tile-edge);
+  border-radius: 1.1rem;
+  box-shadow: var(--tile-shadow);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
     transform var(--dur) var(--ease);
 }
 
 .credential:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-2);
+  border-color: var(--tile-edge-hover);
+  box-shadow: var(--tile-shadow-hover);
   transform: translateY(-2px);
 }
 
@@ -2669,14 +3176,16 @@ a.tile:not([href]) {
   height: 42px;
   margin-block-end: var(--sp-3);
   border-radius: 12px;
-  background: var(--gold-soft);
-  color: var(--gold-ink);
+  background: var(--coin-bg);
+  color: var(--coin-ink);
+  box-shadow: inset 0 0 0 1px var(--coin-ring);
 }
 
 .credential__title {
   margin-block-end: 4px;
-  font-size: var(--fs-md);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
   color: var(--ink);
 }
 
@@ -2691,8 +3200,8 @@ a.tile:not([href]) {
 .profile {
   position: relative;
   isolation: isolate;
-  background-image: var(--hero-wash);
-  border-block-end: 1px solid var(--border);
+  background-image: var(--hero-top);
+  border-block-end: 1px solid var(--tile-edge);
   overflow: hidden;
 }
 
@@ -2724,9 +3233,13 @@ a.tile:not([href]) {
 
 .profile__name {
   margin-block-end: var(--sp-2);
-  font-size: var(--fs-hero);
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--title-ink);
+  text-shadow: var(--title-rim);
 }
 
 .profile__role {
@@ -3253,4 +3766,30 @@ a.tile:not([href]) {
     width: 38px;
     height: 38px;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Display type: Beiruti sets words tight, so «المتميز في» reads as one word
+   without a little extra space between them.
+   -------------------------------------------------------------------------- */
+
+.brand__name,
+.nav a,
+.hero__title,
+.hero__sub,
+.hero__pill,
+.hero__motto,
+.collection__name,
+.tile__label,
+.card__title,
+.result-count,
+.section-head h2,
+.section__title,
+.teacher__title,
+.credential__title,
+.footer__name,
+.prose h2,
+.page-head h1,
+.profile__name {
+  word-spacing: 0.12em;
 }

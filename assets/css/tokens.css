@@ -103,9 +103,70 @@
   /* The navy stage behind the teacher's cut-out portrait (both themes). */
   --stage: radial-gradient(120% 85% at 50% 18%, #1d4373 0%, #0f2743 55%, #06111f 100%);
 
+  /* ---- The banner identity --------------------------------------------
+     The page is built like the printed banner: a cream upper half carrying
+     the title, a navy band below it carrying the work, and gold where the
+     two meet. These tokens are the pieces of that composition. */
+
+  /* The navy band (hero, footer): a field, not a flat fill. */
+  --band-top: #15385f;
+  --band-bottom: #0a1c31;
+  --band-bg: linear-gradient(180deg, var(--band-top), var(--band-bottom));
+  --band-ink: #ffffff;
+  --band-ink-2: rgba(255, 255, 255, 0.76);
+  --band-ink-3: rgba(255, 255, 255, 0.56);
+  --band-line: rgba(217, 177, 101, 0.38);
+  --band-glow: radial-gradient(55% 70% at 12% 0%, rgba(41, 84, 158, 0.38), transparent 70%),
+    radial-gradient(45% 60% at 92% 100%, rgba(41, 84, 158, 0.26), transparent 70%);
+
+  /* The cream upper half of the hero. */
+  --hero-top: radial-gradient(ellipse 75% 60% at 50% 90%, #f7ecd0 0%, rgba(247, 236, 208, 0.45) 45%, transparent 75%),
+    linear-gradient(180deg, #fffdf8 0%, #f9f5ea 100%);
+  --seam-pale: #efdfb3;
+
+  /* Metallic gold: the border of every plaque, the diamond, the rules. */
+  --gold-metal: linear-gradient(135deg, #f3dfa2 0%, #c89b48 28%, #efd99e 52%, #a8752a 78%, #e6c27a 100%);
+  --gold-rule: var(--gold-500);
+
+  /* A plaque: the cream face with the metallic edge (collection cards, the
+     footer's brand block). */
+  --plaque-face: linear-gradient(180deg, #fffdf8 0%, #fdf8ea 50%, #f6e9cc 100%);
+  --plaque-ink: var(--navy-700);
+  --plaque-ink-2: #7a5214;
+  --plaque-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 34px -16px rgba(2, 10, 30, 0.65);
+
+  /* The tagline pill under the title. */
+  --pill-bg: linear-gradient(180deg, #fff9e4 0%, #fbefcf 100%);
+  --pill-shadow: inset 0 0 0 1px rgba(222, 178, 86, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 6px 18px -10px rgba(181, 136, 59, 0.55);
+
+  /* Display type: navy letters with a gold rim and a darker gold bevel. */
+  --title-ink: var(--navy-700);
+  --title-rim: 0.022em 0 0 #efd592, -0.022em 0 0 #efd592, 0 -0.022em 0 #f8e9bd, 0 0.022em 0 #e6c26f,
+    0.016em -0.016em 0 #f8e9bd, -0.016em -0.016em 0 #f8e9bd, 0.016em 0.016em 0 #e6c26f,
+    -0.016em 0.016em 0 #e6c26f, 0 0.045em 0 #c4963c, 0 0.08em 0.14em rgba(10, 35, 82, 0.3);
+
+  /* Body panels: white, edged with a gold hairline rather than grey. */
+  --tile-edge: rgba(200, 155, 72, 0.32);
+  --tile-edge-hover: rgba(200, 155, 72, 0.6);
+  --tile-shadow: 0 1px 2px rgba(10, 35, 82, 0.04), 0 8px 22px -14px rgba(10, 35, 82, 0.22);
+  --tile-shadow-hover: 0 14px 30px -16px rgba(10, 35, 82, 0.35);
+
+  /* A coin: the small navy square carrying a gold glyph (icons, number badges). */
+  --coin-bg: var(--navy-700);
+  --coin-ink: var(--gold-300);
+  --coin-ring: rgba(235, 203, 126, 0.45);
+
+  /* The gold glyph inside a navy call to action. */
+  --cta-icon: var(--gold-300);
+
   /* ---- Typography ------------------------------------------------------- */
   --font-sans: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", system-ui, -apple-system,
     "Helvetica Neue", Arial, sans-serif;
+  /* Display face for the banner headings: Beiruti's compact, heavy letterforms
+     are the closest free match to the printed artwork. Body text stays Plex. */
+  --font-display: "Beiruti", "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", system-ui,
+    sans-serif;
 
   --fs-hero: clamp(2rem, 1.33rem + 2.75vw, 3.25rem); /* 32 → 52 */
   --fs-display: clamp(1.75rem, 1.28rem + 2.05vw, 2.5rem); /* 28 → 40 */
@@ -142,7 +203,7 @@
   /* ---- Layout ------------------------------------------------------------ */
   --container: 1200px;
   --gutter: clamp(1rem, 0.55rem + 2.2vw, 2rem);
-  --header-h: 68px;
+  --header-h: 70px; /* 65px of header + the 5px ribbon above it */
 
   /* ---- Motion ------------------------------------------------------------ */
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -211,6 +272,33 @@
   --seal-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(224, 184, 120, 0.14);
   --highlight: rgba(224, 184, 120, 0.26);
   --wa-icon: #25d366;
+
+  /* The banner pieces, read on a navy page: the band darkens a step, the
+     plaques turn navy with gold letters, and the title drops its bevel for
+     a plain gold face. */
+  --band-top: #10294a;
+  --band-bottom: #071321;
+  --band-glow: radial-gradient(55% 70% at 12% 0%, rgba(41, 84, 158, 0.3), transparent 70%),
+    radial-gradient(45% 60% at 92% 100%, rgba(224, 184, 120, 0.08), transparent 70%);
+  --hero-top: radial-gradient(ellipse 75% 60% at 50% 90%, rgba(224, 184, 120, 0.1) 0%, transparent 70%),
+    linear-gradient(180deg, #0e2038 0%, #0b1a2c 100%);
+  --seam-pale: rgba(224, 184, 120, 0.22);
+  --plaque-face: linear-gradient(180deg, #1c3758 0%, #15304c 60%, #12263e 100%);
+  --plaque-ink: #f4e9d3;
+  --plaque-ink-2: #e0b878;
+  --plaque-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 34px -16px rgba(0, 0, 0, 0.8);
+  --pill-bg: linear-gradient(180deg, #1c3758, #15304c);
+  --pill-shadow: inset 0 0 0 1px rgba(224, 184, 120, 0.35), 0 6px 18px -10px rgba(0, 0, 0, 0.6);
+  --title-ink: #f1dca6;
+  --title-rim: 0 0.03em 0 rgba(0, 0, 0, 0.35), 0 0.08em 0.16em rgba(0, 0, 0, 0.5);
+  --tile-edge: rgba(224, 184, 120, 0.26);
+  --tile-edge-hover: rgba(224, 184, 120, 0.55);
+  --tile-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -14px rgba(0, 0, 0, 0.6);
+  --tile-shadow-hover: 0 14px 30px -16px rgba(0, 0, 0, 0.75);
+  --coin-bg: var(--gold-500);
+  --coin-ink: var(--navy-900);
+  --coin-ring: rgba(255, 255, 255, 0.25);
+  --cta-icon: currentColor;
 
   color-scheme: dark;
 }

@@ -7,7 +7,7 @@
     <title>القدرات الكمي: 48 إصدارًا و2303 أسئلة — الأستاذ محمد أسامه</title>
     <meta
       name="description"
-      content="تجميعات القدرات الكمي كاملة: 48 إصدارًا إلكترونيًا تضم 2303 أسئلة، من مذكرة «المتميز في القدرات الكمي» للأستاذ محمد أسامه حرحيره — مدرب القدرات الكمي، لطلابه بكلمة مرور يعطيها لهم."
+      content="تجميعات القدرات الكمي كاملة: 48 إصدارًا إلكترونيًا تضم 2303 أسئلة، و118 قسمًا حديثًا ونماذج التأسيس، من مذكرة «المتميز في القدرات الكمي» للأستاذ محمد أسامه حرحيره — مدرب القدرات الكمي، لطلابه بكلمة مرور يعطيها لهم."
     />
     <meta name="author" content="محمد أسامه حرحيره" />
     <meta name="theme-color" content="#fffdf8" />
@@ -54,6 +54,13 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="assets/fonts/beiruti-ar.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
@@ -62,6 +69,7 @@
     <link rel="preload" href="assets/data/exams.json" as="fetch" crossorigin />
     <link rel="preload" href="assets/data/tasis.json" as="fetch" crossorigin />
     <link rel="preload" href="assets/data/namazij.json" as="fetch" crossorigin />
+    <link rel="preload" href="assets/data/aqsam.json" as="fetch" crossorigin />
 
     <script>
       /* Apply the saved theme before first paint to avoid a flash. */
@@ -161,7 +169,7 @@
             "author": { "@id": "__SITE_URL__teacher.html#person" },
             "mainEntity": { "@id": "__SITE_URL__#practice" },
             "inLanguage": "ar-SA",
-            "dateModified": "2026-10-07"
+            "dateModified": "2026-11-07"
           },
           {
             "@type": "LearningResource",
@@ -320,6 +328,16 @@
         <symbol id="i-sigma" viewBox="0 0 24 24">
           <path d="M17.5 7V4.5h-11l6 7.5-6 7.5h11V17" />
         </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" />
+        </symbol>
+        <!-- Eight-fold rosette: the banner's margin ornament. Decoration only. -->
+        <symbol id="o-rosette" viewBox="-100 -100 200 200">
+          <path d="M96.0 0.0L-67.88 67.88L0.0 -96.0L67.88 67.88L-96.0 0.0L67.88 -67.88L0.0 96.0L-67.88 -67.88ZM53.59 22.2L-22.2 53.59L-53.59 -22.2L22.2 -53.59ZM22.2 53.59L-53.59 22.2L-22.2 -53.59L53.59 -22.2ZM28.0 0.0L19.8 19.8L0.0 28.0L-19.8 19.8L-28.0 0.0L-19.8 -19.8L0.0 -28.0L19.8 -19.8ZM39.93 2.44Q69.4 9.14 77.61 32.15Q55.53 42.61 29.96 26.5M26.5 29.96Q42.61 55.53 32.15 77.61Q9.14 69.4 2.44 39.93M-2.44 39.93Q-9.14 69.4 -32.15 77.61Q-42.61 55.53 -26.5 29.96M-29.96 26.5Q-55.53 42.61 -77.61 32.15Q-69.4 9.14 -39.93 2.44M-39.93 -2.44Q-69.4 -9.14 -77.61 -32.15Q-55.53 -42.61 -29.96 -26.5M-26.5 -29.96Q-42.61 -55.53 -32.15 -77.61Q-9.14 -69.4 -2.44 -39.93M2.44 -39.93Q9.14 -69.4 32.15 -77.61Q42.61 -55.53 26.5 -29.96M29.96 -26.5Q55.53 -42.61 77.61 -32.15Q69.4 -9.14 39.93 -2.44" vector-effect="non-scaling-stroke" />
+        </symbol>
       </defs>
     </svg>
 
@@ -342,7 +360,7 @@
 
         <nav class="nav" id="primaryNav" aria-label="التنقل الرئيسي">
           <a href="./" aria-current="page">الرئيسية</a>
-          <a href="#exams">الإصدارات</a>
+          <a href="#exams">النماذج</a>
           <a href="teacher.html">الأستاذ</a>
           <a href="about.html">عن المنصة</a>
         </nav>
@@ -383,34 +401,124 @@
 
     <main id="main">
       <!-- ============================ Hero ============================ -->
+      <!-- The banner. A cream half carries the identity: the brand coin and
+           the teacher's seal at the two edges, the title between them, a gold
+           rule, the subtitle and the tagline pill. A gold-edged wave hands over
+           to the navy band, which carries the work: the search, the four
+           collection plaques, the figures and the motto. -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="container hero__inner">
-          <div class="hero__copy">
-            <p class="eyebrow">المتميز في القدرات الكمي · التأسيس والتجميعات</p>
+        <div class="hero__top">
+          <svg
+            class="deco deco--rosette"
+            style="inset-inline-start: -110px; inset-block-start: 30%; width: 280px"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <use href="#o-rosette" />
+          </svg>
+          <svg
+            class="deco deco--rosette"
+            style="inset-inline-end: -80px; inset-block-start: -6%; width: 220px"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <use href="#o-rosette" />
+          </svg>
 
-            <h1 class="hero__title" id="hero-title">
-              تجميعات الكمي مع <em>الأستاذ محمد أسامه</em>
-            </h1>
+          <div class="container hero__intro">
+            <div class="hero__coin">
+              <div class="seal seal--coin">
+                <img
+                  class="seal__img"
+                  src="assets/img/mark-300.webp"
+                  srcset="assets/img/mark-144.webp 144w, assets/img/mark-300.webp 300w, assets/img/mark-560.webp 560w"
+                  sizes="(min-width: 900px) 220px, 118px"
+                  alt="شعار المتميز في القدرات الكمي"
+                  width="300"
+                  height="300"
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
 
-            <p class="hero__byline">
-              <img
-                class="hero__byline-avatar"
-                src="assets/img/teacher-portrait-144.webp"
-                alt=""
-                width="144"
-                height="144"
-                decoding="async"
-              />
-              <span>
-                إعداد <a href="teacher.html">الأستاذ محمد أسامه حرحيره</a> — مدرب القدرات الكمي
-              </span>
-            </p>
+            <div class="hero__copy">
+              <h1 class="hero__title" id="hero-title">المتميز في القدرات الكمي</h1>
+              <div class="rule" aria-hidden="true"><i></i><i></i><b class="diamond"></b><i></i><i></i></div>
+              <p class="hero__sub">
+                <a href="teacher.html">الأستاذ / محمد أسامه حرحيره</a>
+                <span>· مدرب القدرات الكمي</span>
+              </p>
+              <p class="hero__pill">التأسيس والتجميعات والأقسام الحديثة للقسم الكمي … في مكان واحد</p>
+            </div>
 
-            <p class="hero__lead">
-              اختر الإصدار برقمه أو باسمه وابدأ فورًا. الإصدارات من إعداد الأستاذ ولطلابه،
-              ويطلب كل إصدار كلمة مرور تأخذها منه.
-            </p>
+            <figure class="hero__brand">
+              <div class="seal">
+                <img
+                  class="seal__img seal__img--photo"
+                  src="assets/img/teacher-portrait-360.webp"
+                  srcset="
+                    assets/img/teacher-portrait-360.webp 360w,
+                    assets/img/teacher-portrait-720.webp 720w
+                  "
+                  sizes="(min-width: 900px) 220px, 118px"
+                  alt="الأستاذ محمد أسامه حرحيره، مدرب القدرات الكمي"
+                  width="720"
+                  height="720"
+                  fetchpriority="high"
+                />
+              </div>
+              <figcaption class="seal__caption">
+                <span>الأستاذ /</span> محمد أسامه · مدرب القدرات الكمي
+              </figcaption>
+            </figure>
+          </div>
 
+          <!-- The wave where the cream page meets the navy band: high on one
+               side, low in the middle under the pill, rising again on the
+               other, with a gold swoosh along each shoulder. -->
+          <svg class="seam" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="seam-l" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#a8752a" />
+                <stop offset=".22" stop-color="#e6c06a" />
+                <stop offset=".42" stop-color="#f7e3a4" />
+                <stop offset=".7" stop-color="#c89b48" />
+                <stop offset="1" stop-color="#c89b48" stop-opacity=".2" />
+              </linearGradient>
+              <linearGradient id="seam-r" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0" stop-color="#a8752a" />
+                <stop offset=".25" stop-color="#e9c774" />
+                <stop offset=".5" stop-color="#f5de9c" />
+                <stop offset=".8" stop-color="#c89b48" />
+                <stop offset="1" stop-color="#c89b48" stop-opacity=".15" />
+              </linearGradient>
+            </defs>
+            <path class="seam__pale" d="M0 0C300 -6 420 196 790 212L800 214C380 204 290 4 0 12Z" />
+            <path class="seam__navy" d="M0 32C260 30 360 214 820 216C1250 218 1460 190 1600 72V220H0Z" />
+            <path d="M0 12C290 4 380 204 800 214L820 216C360 214 260 30 0 32Z" fill="url(#seam-l)" />
+            <path d="M1000 214C1300 214 1470 150 1600 50V76C1460 192 1260 220 1000 216Z" fill="url(#seam-r)" />
+          </svg>
+        </div>
+
+        <div class="hero__band">
+          <svg
+            class="deco deco--rosette"
+            style="inset-inline-start: -70px; inset-block-start: -50px; width: 230px"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <use href="#o-rosette" />
+          </svg>
+          <svg
+            class="deco deco--rosette"
+            style="inset-inline-end: -90px; inset-block-end: -70px; width: 280px"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <use href="#o-rosette" />
+          </svg>
+
+          <div class="container hero__band-inner">
             <form class="search" id="searchForm" role="search" autocomplete="off">
               <svg class="icon search__icon" aria-hidden="true"><use href="#i-search" /></svg>
               <label class="sr-only" for="searchInput" data-ct="ابحث في {plDef}">ابحث في الإصدارات</label>
@@ -433,7 +541,7 @@
               >
                 <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
               </button>
-              <button type="submit" class="btn btn--primary search__submit" aria-label="ابحث">
+              <button type="submit" class="btn search__submit" aria-label="ابحث">
                 <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
                 <span class="search__submit-label">ابحث</span>
               </button>
@@ -446,105 +554,117 @@
               <span class="hero__hint-key">اضغط <kbd>/</kbd> للانتقال إلى البحث</span>
             </p>
 
+            <!-- ========================= Collections ======================== -->
+            <!-- Four sets of forms, each with its own search, filters and
+                 progress. Real links (?c=…) so any of them can be shared or
+                 opened in a new tab; app.js switches in place on a plain click.
+                 The figures are stamped by tools/build-data.mjs so the row
+                 never shifts on load. -->
+            <nav class="collections" id="collections" aria-label="مجموعات النماذج">
+              <ul class="collections__list">
+                <li>
+                  <a class="collection" href="?c=tasis" data-collection="tasis">
+                    <span class="collection__icon" aria-hidden="true">
+                      <svg class="icon icon--lg"><use href="#i-blocks" /></svg>
+                    </span>
+                    <span class="collection__text">
+                      <span class="collection__name">تأسيس الكمي</span>
+                      <span class="collection__sub">مهارةً مهارة</span>
+                    </span>
+                    <b class="collection__count tnum" data-stat="count-tasis">20</b>
+                    <span class="collection__bar" aria-hidden="true"><span class="collection__fill"></span></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="collection" href="./" data-collection="isdarat" aria-current="page">
+                    <span class="collection__icon" aria-hidden="true">
+                      <svg class="icon icon--lg"><use href="#i-layers" /></svg>
+                    </span>
+                    <span class="collection__text">
+                      <span class="collection__name">إصدارات الكمي</span>
+                      <span class="collection__sub">التجميعات</span>
+                    </span>
+                    <b class="collection__count tnum" data-stat="count-isdarat">48</b>
+                    <span class="collection__bar" aria-hidden="true"><span class="collection__fill"></span></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="collection" href="?c=namazij" data-collection="namazij">
+                    <span class="collection__icon" aria-hidden="true">
+                      <svg class="icon icon--lg"><use href="#i-sigma" /></svg>
+                    </span>
+                    <span class="collection__text">
+                      <span class="collection__name">نماذج الكمي</span>
+                      <span class="collection__sub">التجميعات الحديثة</span>
+                    </span>
+                    <b class="collection__count tnum" data-stat="count-namazij">20</b>
+                    <span class="collection__bar" aria-hidden="true"><span class="collection__fill"></span></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="collection" href="?c=aqsam" data-collection="aqsam">
+                    <span class="collection__icon" aria-hidden="true">
+                      <svg class="icon icon--lg"><use href="#i-grid" /></svg>
+                    </span>
+                    <span class="collection__text">
+                      <span class="collection__name">الأقسام الحديثة</span>
+                      <span class="collection__sub">قسمٌ من الاختبار في كل نموذج</span>
+                    </span>
+                    <b class="collection__count tnum" data-stat="count-aqsam">118</b>
+                    <span class="collection__bar" aria-hidden="true"><span class="collection__fill"></span></span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
             <ul class="hero__stats" id="heroStats">
               <li>
-                <b class="tnum" data-stat="total">48</b>
-                <span data-unit="exam">إصدارًا إلكترونيًا</span>
+                <b class="tnum" data-stat="collections">4</b>
+                <span>مجموعات</span>
               </li>
               <li>
-                <b class="tnum" data-stat="questions">2,303</b>
-                <span data-unit="question">أسئلة</span>
+                <b class="tnum" data-stat="total">206</b>
+                <span data-unit="exam">نماذج إلكترونيًا</span>
               </li>
               <li>
-                <b class="tnum"><time datetime="2026-10-07" data-stat="updated">7 أكتوبر 2026</time></b>
-                <span>آخر تحديث</span>
+                <b class="tnum" data-stat="questions">3,578</b>
+                <span data-unit="question">سؤالًا</span>
               </li>
               <li class="hero__stats-key" hidden>
                 <b class="tnum" data-stat="priority">0</b>
                 <span data-unit="priority">ابدأ بهذه</span>
               </li>
+              <li>
+                <b class="tnum"><time datetime="2026-11-07" data-stat="updated">7 نوفمبر 2026</time></b>
+                <span>آخر تحديث</span>
+              </li>
             </ul>
+
+            <p class="hero__motto">
+              <span class="motto__line" aria-hidden="true"></span>
+              <b class="diamond" aria-hidden="true"></b>
+              <span>من التأسيس إلى التجميعات … خطوةً خطوة حتى يألف الطالب النمط</span>
+              <b class="diamond" aria-hidden="true"></b>
+              <span class="motto__line" aria-hidden="true"></span>
+            </p>
           </div>
 
-          <figure class="hero__brand">
-            <div class="seal">
-              <img
-                class="seal__img seal__img--photo"
-                src="assets/img/teacher-portrait-720.webp"
-                srcset="
-                  assets/img/teacher-portrait-360.webp 360w,
-                  assets/img/teacher-portrait-720.webp 720w
-                "
-                sizes="(min-width: 900px) 330px, (min-width: 560px) 148px, 116px"
-                alt="الأستاذ محمد أسامه حرحيره، مدرب القدرات الكمي"
-                width="720"
-                height="720"
-                fetchpriority="high"
-              />
-              <img
-                class="seal__badge"
-                src="assets/img/mark-144.webp"
-                alt=""
-                width="144"
-                height="144"
-                decoding="async"
-              />
-            </div>
-            <figcaption class="seal__caption">
-              <span>الأستاذ /</span> محمد أسامه · مدرب القدرات الكمي
-            </figcaption>
-          </figure>
+          <!-- Gold ribbons sweeping through the band's bottom corners. -->
+          <svg class="ribbons" viewBox="0 0 1600 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="rib-g" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#a8752a" />
+                <stop offset=".45" stop-color="#e7c46f" />
+                <stop offset="1" stop-color="#a8752a" />
+              </linearGradient>
+            </defs>
+            <path d="M0 64C170 56 340 112 580 160H530C320 124 160 84 0 88Z" fill="url(#rib-g)" />
+            <path d="M0 112C120 110 230 136 330 160H312C214 140 112 122 0 124Z" fill="#c89b48" opacity=".55" />
+            <path d="M1600 30C1430 52 1270 112 1060 160H1120C1300 122 1450 76 1600 58Z" fill="url(#rib-g)" />
+            <path d="M1600 100C1500 108 1400 132 1300 160H1322C1416 138 1510 120 1600 116Z" fill="#c89b48" opacity=".5" />
+          </svg>
         </div>
       </section>
-
-      <!-- ========================= Collections ======================== -->
-      <!-- Three sets of forms, each with its own search, filters and progress.
-           Real links (?c=…) so any of them can be shared or opened in a new
-           tab; app.js switches in place on a plain click. The figures are
-           stamped by tools/build-data.mjs so the row never shifts on load. -->
-      <nav class="collections container" id="collections" aria-label="أقسام النماذج">
-        <ul class="collections__list">
-          <li>
-            <a class="collection" href="?c=tasis" data-collection="tasis">
-              <span class="collection__icon" aria-hidden="true">
-                <svg class="icon icon--lg"><use href="#i-blocks" /></svg>
-              </span>
-              <span class="collection__text">
-                <span class="collection__name">تأسيس الكمي</span>
-                <span class="collection__sub">مهارةً مهارة</span>
-              </span>
-              <b class="collection__count tnum" data-stat="count-tasis">20</b>
-              <span class="collection__bar" aria-hidden="true"><span class="collection__fill"></span></span>
-            </a>
-          </li>
-          <li>
-            <a class="collection" href="./" data-collection="isdarat" aria-current="page">
-              <span class="collection__icon" aria-hidden="true">
-                <svg class="icon icon--lg"><use href="#i-layers" /></svg>
-              </span>
-              <span class="collection__text">
-                <span class="collection__name">إصدارات الكمي</span>
-                <span class="collection__sub">التجميعات</span>
-              </span>
-              <b class="collection__count tnum" data-stat="count-isdarat">48</b>
-              <span class="collection__bar" aria-hidden="true"><span class="collection__fill"></span></span>
-            </a>
-          </li>
-          <li>
-            <a class="collection" href="?c=namazij" data-collection="namazij">
-              <span class="collection__icon" aria-hidden="true">
-                <svg class="icon icon--lg"><use href="#i-sigma" /></svg>
-              </span>
-              <span class="collection__text">
-                <span class="collection__name">نماذج الكمي</span>
-                <span class="collection__sub">التجميعات الحديثة</span>
-              </span>
-              <b class="collection__count tnum" data-stat="count-namazij">20</b>
-              <span class="collection__bar" aria-hidden="true"><span class="collection__fill"></span></span>
-            </a>
-          </li>
-        </ul>
-      </nav>
 
       <!-- ======================== Quick access ======================== -->
       <section class="quick container" id="quickAccess" aria-labelledby="quick-title">
@@ -649,9 +769,13 @@
       <!-- ========================== Exams ============================ -->
       <section class="section" id="exams" aria-labelledby="exams-title">
         <div class="container">
+          <div class="section-head">
+            <h2 id="exams-title" data-ct="{heading}">الإصدارات</h2>
+            <div class="rule rule--sm" aria-hidden="true"><i></i><i></i><b class="diamond"></b><i></i><i></i></div>
+          </div>
+
           <div class="toolbar">
             <div class="toolbar__heading">
-              <h2 id="exams-title" data-ct="{heading}">الإصدارات</h2>
               <p class="result-count" id="resultCount"><b>—</b></p>
               <p class="sr-only" id="resultCountLive" role="status" aria-live="polite"></p>
             </div>
@@ -797,8 +921,9 @@
             </p>
             <p class="teacher__bio">
               الجزء الثاني هنا كاملًا: <b class="tnum">48</b> إصدارًا إلكترونيًا تضم
-              <b class="tnum">2,303</b> أسئلة، لكل سؤال أربعة اختيارات بدرجة واحدة، ووضع الاختبار
-              مفعّل فتظهر الدرجة فور التسليم.
+              <b class="tnum">2,303</b> أسئلة، ومعها نماذج التأسيس ونماذج التجميعات الحديثة
+              و<b class="tnum">118</b> قسمًا من الأقسام الحديثة. لكل سؤال أربعة اختيارات بدرجة
+              واحدة، ووضع الاختبار مفعّل فتظهر الدرجة فور التسليم.
             </p>
             <p class="teacher__cta">
               <a
@@ -875,7 +1000,7 @@
 
         <nav class="footer__links" aria-label="روابط التذييل">
           <a href="./">الرئيسية</a>
-          <a href="#exams">الإصدارات</a>
+          <a href="#exams">النماذج</a>
           <a href="teacher.html">الأستاذ</a>
           <a href="about.html">عن المنصة</a>
         </nav>
@@ -976,7 +1101,7 @@
         </p>
 
         <div class="card__actions">
-          <a class="btn btn--tint card__cta" href="#" target="_blank" rel="noopener noreferrer">
+          <a class="btn card__cta" href="#" target="_blank" rel="noopener noreferrer">
             <span class="card__cta-label">ابدأ الاختبار</span>
             <svg class="icon flip" aria-hidden="true"><use href="#i-external" /></svg>
           </a>
