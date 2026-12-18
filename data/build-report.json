@@ -96,11 +96,11 @@
       "name": "الأقسام الحديثة",
       "sourceFile": "data/source/الأقسام الحديثة.json",
       "output": "assets/data/aqsam.json",
-      "sourceRecords": 118,
-      "published": 118,
+      "sourceRecords": 141,
+      "published": 141,
       "excluded": 0,
       "issues": [],
-      "outputBytes": 20352,
+      "outputBytes": 24065,
       "ranges": [
         {
           "from": 1,
@@ -129,8 +129,13 @@
         },
         {
           "from": 101,
-          "to": 118,
-          "count": 18
+          "to": 120,
+          "count": 20
+        },
+        {
+          "from": 121,
+          "to": 141,
+          "count": 21
         }
       ]
     }

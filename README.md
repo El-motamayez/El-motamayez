@@ -48,7 +48,7 @@ assets/
   data/exams.json       GENERATED — do not edit by hand (the 48 versions)
   data/tasis.json       GENERATED — نماذج التأسيس
   data/namazij.json     GENERATED — نماذج التجميعات الحديثة
-  data/aqsam.json       GENERATED — الأقسام الحديثة (118 sections, from the teacher's sheet)
+  data/aqsam.json       GENERATED — الأقسام الحديثة (141 sections, from the teacher's sheet)
 
 data/
   source/               the untouched export (the single source of truth).
